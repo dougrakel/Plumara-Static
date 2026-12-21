@@ -1,0 +1,200 @@
+/*
+ * WORKSPACE STYLE CONTRACT
+ * Imported once by shell.css, inherited by every authenticated app page.
+ * Uses the semantic tokens from @plumara/ui/tokens.css (including tenant themes).
+ *
+ * Page titles: PageHeading. Section headings: h2 / h3, no local font overrides.
+ * Content surfaces: className="plumara-panel <feature-layout-class>".
+ * Search/filter bars: className="plumara-toolbar <feature-layout-class>".
+ * Inputs/actions: prefer @plumara/ui controls and Button; native fields inherit here.
+ * Tables: native or @plumara/ui Table, in a horizontally scrolling wrapper.
+ * Patient columns: data-column="patient". User density preferences stay effective.
+ * Feature CSS owns arrangement, content widths, and meaningful state styling;
+ * do not copy typography, neutral panel skins, or table rules into feature CSS.
+ * Marketing, diagnostic canvases, and severity/selection colors remain separate.
+ */
+/* Shared typography and content rhythm, following the referral workspace. */
+.plumara-shell__main {
+  font-size: var(--plumara-font-size-md);
+  line-height: var(--plumara-line-height-normal);
+}
+
+.plumara-shell__main :is(h2, h3, h4) {
+  font-family: var(--plumara-font-sans);
+  font-weight: var(--plumara-font-weight-semibold);
+  line-height: var(--plumara-line-height-tight);
+}
+
+.plumara-shell__main h2 { font-size: var(--plumara-font-size-xl); }
+.plumara-shell__main h3 { font-size: var(--plumara-font-size-lg); }
+.plumara-shell__main h4 { font-size: var(--plumara-font-size-md); }
+
+.plumara-page {
+  min-width: 0;
+}
+
+.plumara-page__intro {
+  max-width: 76ch;
+  color: var(--plumara-color-text-muted);
+  margin-block: 0 var(--plumara-space-5);
+}
+
+.plumara-page__panel { margin-block: var(--plumara-space-5); }
+.plumara-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-block: var(--plumara-space-4);
+}
+
+.plumara-page__toolbar .plumara-field { flex: 1 1 16rem; }
+.plumara-page__note { color: var(--plumara-color-text-muted); }
+.plumara-page__steps { max-width: 80ch; padding-inline-start: var(--plumara-space-5); }
+.plumara-page__steps li + li { margin-top: var(--plumara-space-3); }
+.plumara-page__links { display: flex; flex-wrap: wrap; gap: var(--plumara-space-3) var(--plumara-space-5); }
+.plumara-page__panel[id] { scroll-margin-top: calc(var(--sticky-offset, 0px) + var(--plumara-space-5)); }
+
+.plumara-page__toolbar-title { flex: 1 1 auto; margin: 0; }
+.plumara-page .plumara-table { min-width: 36rem; }
+
+/* App-wide defaults. Feature layouts keep their grids and clinical state cues. */
+.plumara-shell__main :where(input, select, textarea, button) {
+  font-family: var(--plumara-font-sans);
+}
+
+.plumara-shell .plumara-shell__main .plumara-page-heading {
+  font-size: var(--plumara-font-size-2xl);
+  font-weight: var(--plumara-font-weight-semibold);
+  line-height: var(--plumara-line-height-tight);
+  margin-block: 0 var(--plumara-space-4);
+}
+
+.plumara-shell__main :where(a:not(.plumara-ui-button)) {
+  overflow-wrap: anywhere;
+  color: var(--plumara-color-text);
+  text-underline-offset: .2em;
+}
+.plumara-shell__main :where(a:not(.plumara-ui-button)):hover { text-decoration-thickness: 2px; }
+.plumara-shell__main :where(a:not(.plumara-ui-button)):focus-visible {
+  outline: 2px solid var(--plumara-color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Opt in with plumara-panel; feature classes own only layout and state. */
+.plumara-panel {
+  min-width: 0;
+  padding: var(--plumara-space-5);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface);
+}
+.plumara-panel > :first-child { margin-top: 0; }
+.plumara-panel > :last-child { margin-bottom: 0; }
+
+/* Opt in with plumara-toolbar; retain the page's flex or grid arrangement. */
+.plumara-toolbar {
+  gap: var(--plumara-space-4);
+  padding: var(--plumara-space-4);
+  border: 0;
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface-sunken);
+}
+
+/* Native controls join the design system without restyling checkboxes,
+   file pickers, range sliders, or the component's error/disabled states. */
+.plumara-shell__main :where(
+  input:not([type]), input[type="text"], input[type="search"],
+  input[type="number"], input[type="email"], input[type="date"],
+  input[type="datetime-local"], input[type="password"], input[type="url"],
+  input[type="tel"], select, textarea
+):not(.plumara-control) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0 var(--plumara-space-3);
+  font: inherit;
+  color: var(--plumara-color-text);
+  border: 1px solid var(--plumara-color-control-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-control-surface);
+}
+
+.plumara-shell__main :where(input, select, textarea):not(.plumara-control):focus-visible {
+  outline: 2px solid var(--plumara-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 48rem) {
+  .plumara-panel { padding: var(--plumara-space-4); }
+}
+
+/* Native and component tables use the same referral row treatment. */
+.plumara-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--plumara-space-4);
+  min-width: 0;
+}
+
+.plumara-form > label {
+  display: grid;
+  align-content: start;
+  gap: var(--plumara-space-2);
+  min-width: 0;
+}
+
+.plumara-form :is(input, select, textarea) { width: 100%; }
+.plumara-form > :is(p, button) { grid-column: 1 / -1; }
+.plumara-form > button { justify-self: start; }
+
+.plumara-shell__main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-md);
+  line-height: var(--plumara-line-height-normal);
+  color: var(--plumara-color-text);
+}
+
+.plumara-shell__main table :is(th, td) {
+  padding: var(--plumara-space-3);
+  border-bottom: 1px solid var(--plumara-color-border);
+  text-align: center;
+  vertical-align: middle;
+}
+.plumara-shell__main table th { font-weight: var(--plumara-font-weight-semibold); }
+.plumara-shell__main table :is(th, td)[data-column="patient"] { text-align: left; }
+.plumara-shell__main table thead {
+  background: transparent;
+  border-bottom: 1px solid var(--plumara-color-border);
+}
+.plumara-shell__main table caption:not(.plumara-visually-hidden) {
+  padding: var(--plumara-space-3);
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  color: var(--plumara-color-text-muted);
+  text-align: left;
+}
+.plumara-shell__main table th button { font-weight: var(--plumara-font-weight-semibold); }
+
+.plumara-shell__main table :is(input, select, textarea) { text-align: inherit; }
+
+.plumara-shell__main textarea:not(.plumara-control) { padding: var(--plumara-space-3); }
+.plumara-shell__main :is(input, select, textarea):not(.plumara-control)[aria-invalid="true"] {
+  border-color: var(--plumara-color-danger-solid);
+}
+.plumara-shell__main :is(input, select, textarea):not(.plumara-control):disabled {
+  color: var(--plumara-color-control-disabled-text);
+  background: var(--plumara-color-control-disabled-surface);
+  cursor: not-allowed;
+}
+
+/* Account display preferences take precedence over the default density. */
+:root[data-text-size="large"] { font-size: 112.5%; }
+:root[data-text-size="larger"] { font-size: 125%; }
+:root[data-table-density="compact"] table :is(th, td) { padding-block: var(--plumara-space-2); }
+:root[data-table-density="comfortable"] table :is(th, td) { padding-block: var(--plumara-space-3); }
+
+.plumara-table-scroll { overflow-x: auto; max-width: 100%; }
+.plumara-table-scroll > table { min-width: 48rem; }

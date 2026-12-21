@@ -1,0 +1,59 @@
+/*
+ * The shared skin for things you type into or choose from — Input and Select.
+ * One class rather than two near-identical ones, so a field and a select never
+ * drift a pixel apart on the same row.
+ */
+
+.plumara-control {
+  width: 100%;
+  /*
+   * Load-bearing. `width: 100%` with horizontal padding and a border means a
+   * content-box control measures 100% + 26px and hangs that far past its
+   * container's right edge — the left inset looks correct because it is the
+   * container's own padding, and only the right side visibly overflows. There
+   * is no global reset in this project to fall back on.
+   */
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0 var(--plumara-space-3);
+  font-family: var(--plumara-font-sans);
+  /* 1rem, not smaller. iOS Safari zooms the viewport when a focused control's
+   * text is under 16px, which on a form drops the user somewhere else on the
+   * page. */
+  font-size: var(--plumara-font-size-md);
+  line-height: var(--plumara-line-height-normal);
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-control-surface);
+  border: 1px solid var(--plumara-color-control-border);
+  border-radius: var(--plumara-radius-md);
+  transition: border-color var(--plumara-duration-fast) var(--plumara-easing-standard);
+}
+
+.plumara-control::placeholder {
+  color: var(--plumara-color-text-muted);
+}
+
+/*
+ * Invalid state. The border is the visible half; `aria-invalid` (set by
+ * FormField, not by the caller) is the announced half, and this selector keys
+ * off that same attribute so the two cannot disagree.
+ */
+.plumara-control[aria-invalid="true"] {
+  border-color: var(--plumara-color-danger-solid);
+}
+
+.plumara-control:disabled {
+  color: var(--plumara-color-control-disabled-text);
+  cursor: not-allowed;
+  background-color: var(--plumara-color-control-disabled-surface);
+}
+
+@media (forced-colors: active) {
+  .plumara-control {
+    border-color: canvastext;
+  }
+
+  .plumara-control:disabled {
+    border-color: graytext;
+  }
+}

@@ -1,0 +1,441 @@
+/*
+ * Plumara design tokens.
+ *
+ * THIS FILE IS THE ONLY PLACE IN THE REPOSITORY WHERE A COLOUR LITERAL MAY
+ * APPEAR. `npm run ui:colors` fails the build on a hex, rgb(), hsl() or
+ * oklch() literal found anywhere else, and that gate ships with a test that
+ * plants one and proves it is caught. The reason is not tidiness: a literal
+ * written into a component is a colour that no theme can reach, so it stays
+ * light-mode-blue when a radiologist switches a dim reading room to dark, and
+ * it escapes the contrast test below that keeps this palette at WCAG AA.
+ *
+ * Two layers, and components may only ever use the second:
+ *
+ *   1. PALETTE — raw ramps. Meaningless on their own; never referenced by a
+ *      component, because "neutral-700" says nothing about what it is for.
+ *   2. SEMANTIC — `--plumara-color-text`, `--plumara-color-surface`, and friends.
+ *      These are what components spend. Re-pointing them is what themes are.
+ *
+ * Theming is light-by-default, dark by system preference, with `data-theme`
+ * overriding in BOTH directions — `data-theme="light"` must hold a light UI on
+ * a dark-preference OS, which the `:not([data-theme="light"])` guard below is
+ * what achieves. The dark declarations are therefore written twice, once per
+ * selector, because a declaration block cannot be shared across an @media
+ * boundary in plain CSS. That duplication is a real hazard — a token added to
+ * one copy and forgotten in the other silently inherits the light value — so
+ * tokens.test.ts asserts the three blocks declare identical name sets AND that
+ * the two dark blocks are value-for-value identical. Add a token to one, and
+ * the suite tells you about the other.
+ *
+ * No @font-face, no imported stylesheet, no external URL of any kind. A page
+ * that renders PHI must not make a request to a third party to draw itself:
+ * the request itself discloses that a viewer was on that page, and the
+ * referrer can carry the path. System stacks only.
+ */
+
+:root {
+  /* ---------------------------------------------------------------------
+   * 1. PALETTE
+   * ------------------------------------------------------------------ */
+
+  /* Neutral — cool grey through to near-black. Dark mode's surfaces and its
+   * text, and nothing else. The interface is a frame around greyscale
+   * radiographs: in a dim reading room that frame stays neutral so it does not
+   * tint what a radiologist is judging.
+   *
+   * Two neutral ramps rather than one because a single ramp cannot be both. The
+   * light theme wants dark-brown text; the dark theme wants a near-black
+   * surface. Both are the ramp's dark end, and they are different colours. */
+  --plumara-palette-neutral-0: #ffffff;
+  --plumara-palette-neutral-50: #f7f9fa;
+  --plumara-palette-neutral-100: #eceff2;
+  --plumara-palette-neutral-200: #dbe1e6;
+  --plumara-palette-neutral-300: #c0cad2;
+  --plumara-palette-neutral-400: #8d9aa6;
+  --plumara-palette-neutral-500: #6a7986;
+  --plumara-palette-neutral-600: #526069;
+  --plumara-palette-neutral-700: #3b4750;
+  --plumara-palette-neutral-800: #26303a;
+  --plumara-palette-neutral-900: #18212a;
+  --plumara-palette-neutral-950: #0e151c;
+  --plumara-palette-neutral-1000: #070c11;
+
+  /* Sand — warm beige through to espresso. The light theme's chrome, and the
+   * outlines in BOTH themes: a boho border is warm whichever surface it sits
+   * on, which is what keeps dark mode from reading as the old grey product
+   * with new status colours dropped into it. */
+  --plumara-palette-sand-0: #faf6ec;
+  --plumara-palette-sand-50: #f2ead9;
+  --plumara-palette-sand-100: #e9dfc9;
+  --plumara-palette-sand-200: #dccfb5;
+  --plumara-palette-sand-300: #c6b393;
+  --plumara-palette-sand-400: #ab9a84;
+  --plumara-palette-sand-500: #8a7761;
+  --plumara-palette-sand-600: #63533f;
+  --plumara-palette-sand-700: #4c3f2f;
+  --plumara-palette-sand-800: #372d21;
+  --plumara-palette-sand-900: #33261a;
+  --plumara-palette-sand-950: #1a140e;
+  --plumara-palette-sand-1000: #100c07;
+
+  /* Accent — a dusty teal. Used for primary action, focus, and the info
+   * status, nothing decorative. Cool on purpose: it is the one hue that must
+   * never be mistaken for the warm status ramps beside it, and "primary" and
+   * "destructive" sitting a few degrees apart on a button row is the confusion
+   * this palette most has to avoid. */
+  --plumara-palette-accent-50: #eaf4f2;
+  --plumara-palette-accent-100: #cfe6e2;
+  --plumara-palette-accent-200: #a3cec8;
+  --plumara-palette-accent-300: #71b1a9;
+  --plumara-palette-accent-400: #45908a;
+  --plumara-palette-accent-500: #2f7570;
+  --plumara-palette-accent-600: #26635f;
+  --plumara-palette-accent-700: #1f524f;
+  --plumara-palette-accent-800: #1a4341;
+  --plumara-palette-accent-900: #163736;
+  --plumara-palette-accent-950: #0c211f;
+
+  /* Danger — terracotta. Destructive action and validation failure. */
+  --plumara-palette-danger-50: #fbf0ec;
+  --plumara-palette-danger-100: #f6ddd5;
+  --plumara-palette-danger-200: #ecbdae;
+  --plumara-palette-danger-300: #dc9480;
+  --plumara-palette-danger-400: #c66a51;
+  --plumara-palette-danger-500: #ad4e35;
+  --plumara-palette-danger-600: #923f2b;
+  --plumara-palette-danger-700: #7a3524;
+  --plumara-palette-danger-800: #632c1e;
+  --plumara-palette-danger-900: #52251a;
+  --plumara-palette-danger-950: #2d130e;
+
+  /* Success — sage. */
+  --plumara-palette-success-50: #f1f4ec;
+  --plumara-palette-success-100: #dfe7d5;
+  --plumara-palette-success-200: #c0d0ae;
+  --plumara-palette-success-300: #9bb384;
+  --plumara-palette-success-400: #75925c;
+  --plumara-palette-success-500: #5b7746;
+  --plumara-palette-success-600: #4a6238;
+  --plumara-palette-success-700: #3d512f;
+  --plumara-palette-success-800: #334325;
+  --plumara-palette-success-900: #2a381f;
+  --plumara-palette-success-950: #161e10;
+
+  /* Warning — ochre. */
+  --plumara-palette-warning-50: #fdf5e6;
+  --plumara-palette-warning-100: #f8e8c6;
+  --plumara-palette-warning-200: #f0d295;
+  --plumara-palette-warning-300: #e0b45c;
+  --plumara-palette-warning-400: #c9942f;
+  --plumara-palette-warning-500: #a87a1a;
+  --plumara-palette-warning-600: #876216;
+  --plumara-palette-warning-700: #6e5015;
+  --plumara-palette-warning-800: #5a4215;
+  --plumara-palette-warning-900: #4b3814;
+  --plumara-palette-warning-950: #291e0a;
+
+  /* ---------------------------------------------------------------------
+   * 2. SEMANTIC — light
+   * ------------------------------------------------------------------ */
+
+  /* Surfaces, back to front. */
+  --plumara-color-surface: var(--plumara-palette-sand-0);
+  --plumara-color-surface-sunken: var(--plumara-palette-sand-50);
+  --plumara-color-surface-raised: var(--plumara-palette-sand-0);
+  --plumara-color-surface-overlay: var(--plumara-palette-sand-0);
+  /* The modal scrim. Alpha, so whatever is behind it still reads as "there
+   * but unavailable" rather than being replaced. */
+  --plumara-color-backdrop: rgb(40 31 23 / 55%);
+
+  /* Text. */
+  --plumara-color-text: var(--plumara-palette-sand-900);
+  --plumara-color-text-muted: var(--plumara-palette-sand-600);
+  --plumara-color-text-inverse: var(--plumara-palette-sand-0);
+
+  /* Lines. `border` is decorative separation; `border-strong` is the edge of
+   * an interactive control, which WCAG 1.4.11 holds to 3:1 against its
+   * background. They are separate tokens so that raising the contrast of an
+   * input does not also darken every table rule on the page. */
+  --plumara-color-border: var(--plumara-palette-sand-200);
+  /* neutral-500, not the 400 the ramp position suggests: 400 on white is
+   * 2.87:1 and WCAG 1.4.11 wants 3:1 for a control edge. Fixed by moving the
+   * token rather than darkening 400, because 400 also carries dark-mode muted
+   * and disabled text, both of which pass where they are. */
+  --plumara-color-border-strong: var(--plumara-palette-sand-500);
+
+  /* Focus. One ring colour everywhere: focus is the keyboard user's cursor,
+   * and a cursor that changes colour by component is a cursor you hunt for. */
+  --plumara-color-focus-ring: var(--plumara-palette-accent-600);
+
+  /* Accent / primary action. */
+  --plumara-color-accent: var(--plumara-palette-accent-600);
+  --plumara-color-accent-hover: var(--plumara-palette-accent-700);
+  --plumara-color-accent-active: var(--plumara-palette-accent-800);
+  --plumara-color-accent-text: var(--plumara-palette-sand-0);
+  --plumara-color-accent-subtle: var(--plumara-palette-accent-50);
+  --plumara-color-accent-subtle-text: var(--plumara-palette-accent-900);
+
+  /* Controls — inputs, selects, and anything else that takes typing. */
+  --plumara-color-control-surface: var(--plumara-palette-sand-0);
+  /* See --plumara-color-border-strong: the edge of a control is held to 3:1. */
+  --plumara-color-control-border: var(--plumara-palette-sand-500);
+  --plumara-color-control-disabled-surface: var(--plumara-palette-sand-100);
+  --plumara-color-control-disabled-text: var(--plumara-palette-sand-600);
+
+  /* Status. Each family carries a subtle background, a border, readable text
+   * ON that subtle background, and a solid pair for emphasis. Colour is never
+   * the only signal — every status component also carries a word. */
+  --plumara-color-danger-surface: var(--plumara-palette-danger-50);
+  --plumara-color-danger-border: var(--plumara-palette-danger-300);
+  --plumara-color-danger-text: var(--plumara-palette-danger-800);
+  --plumara-color-danger-solid: var(--plumara-palette-danger-700);
+  --plumara-color-danger-solid-text: var(--plumara-palette-sand-0);
+  --plumara-color-danger-solid-hover: var(--plumara-palette-danger-800);
+
+  --plumara-color-success-surface: var(--plumara-palette-success-50);
+  --plumara-color-success-border: var(--plumara-palette-success-300);
+  --plumara-color-success-text: var(--plumara-palette-success-800);
+  --plumara-color-success-solid: var(--plumara-palette-success-700);
+  --plumara-color-success-solid-text: var(--plumara-palette-sand-0);
+
+  --plumara-color-warning-surface: var(--plumara-palette-warning-50);
+  --plumara-color-warning-border: var(--plumara-palette-warning-300);
+  --plumara-color-warning-text: var(--plumara-palette-warning-800);
+  --plumara-color-warning-solid: var(--plumara-palette-warning-700);
+  --plumara-color-warning-solid-text: var(--plumara-palette-sand-0);
+
+  --plumara-color-info-surface: var(--plumara-palette-accent-50);
+  --plumara-color-info-border: var(--plumara-palette-accent-300);
+  --plumara-color-info-text: var(--plumara-palette-accent-900);
+  --plumara-color-info-solid: var(--plumara-palette-accent-700);
+  --plumara-color-info-solid-text: var(--plumara-palette-sand-0);
+
+  /* ---------------------------------------------------------------------
+   * 3. EVERYTHING THAT IS NOT A COLOUR
+   *
+   * Theme-independent: dark mode moves colours, not geometry. Declared once,
+   * outside the light/dark blocks, so the parity test's "same names in every
+   * theme" rule has only colours to reason about.
+   * ------------------------------------------------------------------ */
+
+  /* System stacks. No webfont request — see the header. */
+  --plumara-font-sans:
+    system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial,
+    sans-serif;
+  --plumara-font-mono:
+    ui-monospace, "SFMono-Regular", "Cascadia Mono", "Liberation Mono", menlo,
+    consolas, monospace;
+
+  /* A 1.200 (minor third) type scale off a 1rem base. Sizes are rem so that a
+   * browser's own font-size setting still scales the interface — a fixed px
+   * scale silently overrides an accessibility preference the user has already
+   * expressed. */
+  --plumara-font-size-xs: 0.694rem;
+  --plumara-font-size-sm: 0.833rem;
+  --plumara-font-size-md: 1rem;
+  --plumara-font-size-lg: 1.2rem;
+  --plumara-font-size-xl: 1.44rem;
+  --plumara-font-size-2xl: 1.728rem;
+  --plumara-font-size-3xl: 2.074rem;
+
+  --plumara-font-weight-regular: 400;
+  --plumara-font-weight-medium: 500;
+  --plumara-font-weight-semibold: 600;
+  /*
+   * Added in 4.5 for the sidebar's group names, which needed to sit above
+   * `semibold` to read as labels over the links beneath them. The scale stopped
+   * at 600 before, which is why a dozen stylesheets carry a bare `font-weight:
+   * 700` — those predate this token and are worth sweeping onto it.
+   */
+  --plumara-font-weight-bold: 700;
+
+  --plumara-line-height-tight: 1.25;
+  --plumara-line-height-normal: 1.5;
+
+  /* A 4px base step, in rem for the same reason as the type scale. */
+  --plumara-space-1: 0.25rem;
+  --plumara-space-2: 0.5rem;
+  --plumara-space-3: 0.75rem;
+  --plumara-space-4: 1rem;
+  --plumara-space-5: 1.5rem;
+  --plumara-space-6: 2rem;
+  --plumara-space-7: 3rem;
+
+  --plumara-radius-sm: 0.1875rem;
+  --plumara-radius-md: 0.3125rem;
+  --plumara-radius-lg: 0.5rem;
+  --plumara-radius-full: 9999px;
+
+  /* 2px, and never thinner: a 1px ring disappears against a busy background,
+   * and WCAG 2.4.13 wants a focus indicator with real area. */
+  --plumara-focus-ring-width: 2px;
+  --plumara-focus-ring-offset: 2px;
+
+  --plumara-shadow-sm: 0 1px 2px rgb(40 31 23 / 10%);
+  --plumara-shadow-md: 0 4px 12px rgb(40 31 23 / 12%);
+  --plumara-shadow-lg: 0 12px 32px rgb(40 31 23 / 18%);
+
+  --plumara-duration-fast: 120ms;
+  --plumara-duration-normal: 200ms;
+  --plumara-easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* One ladder, so a toast is never lost behind the dialog that raised it. */
+  --plumara-z-dialog: 100;
+  --plumara-z-toast: 200;
+}
+
+/*
+ * DARK — by system preference.
+ *
+ * The `:not([data-theme="light"])` guard is what lets an explicit light choice
+ * survive a dark-preference OS. Without it, `data-theme="light"` would lose to
+ * this block on specificity and the override would only work one way.
+ *
+ * Kept value-for-value identical to the explicit block below; tokens.test.ts
+ * fails if they drift.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plumara-color-surface: var(--plumara-palette-neutral-950);
+    --plumara-color-surface-sunken: var(--plumara-palette-neutral-1000);
+    --plumara-color-surface-raised: var(--plumara-palette-neutral-900);
+    --plumara-color-surface-overlay: var(--plumara-palette-neutral-900);
+    --plumara-color-backdrop: rgb(7 12 17 / 70%);
+
+    --plumara-color-text: var(--plumara-palette-neutral-100);
+    --plumara-color-text-muted: var(--plumara-palette-neutral-400);
+    --plumara-color-text-inverse: var(--plumara-palette-neutral-950);
+
+    --plumara-color-border: var(--plumara-palette-sand-800);
+    --plumara-color-border-strong: var(--plumara-palette-sand-500);
+
+    --plumara-color-focus-ring: var(--plumara-palette-accent-300);
+
+    --plumara-color-accent: var(--plumara-palette-accent-400);
+    --plumara-color-accent-hover: var(--plumara-palette-accent-300);
+    --plumara-color-accent-active: var(--plumara-palette-accent-200);
+    --plumara-color-accent-text: var(--plumara-palette-neutral-950);
+    --plumara-color-accent-subtle: var(--plumara-palette-accent-950);
+    --plumara-color-accent-subtle-text: var(--plumara-palette-accent-100);
+
+    --plumara-color-control-surface: var(--plumara-palette-neutral-900);
+    --plumara-color-control-border: var(--plumara-palette-sand-500);
+    --plumara-color-control-disabled-surface: var(--plumara-palette-neutral-800);
+    --plumara-color-control-disabled-text: var(--plumara-palette-neutral-400);
+
+    --plumara-color-danger-surface: var(--plumara-palette-danger-950);
+    --plumara-color-danger-border: var(--plumara-palette-danger-700);
+    --plumara-color-danger-text: var(--plumara-palette-danger-200);
+    --plumara-color-danger-solid: var(--plumara-palette-danger-400);
+    --plumara-color-danger-solid-text: var(--plumara-palette-neutral-950);
+    --plumara-color-danger-solid-hover: var(--plumara-palette-danger-300);
+
+    --plumara-color-success-surface: var(--plumara-palette-success-950);
+    --plumara-color-success-border: var(--plumara-palette-success-700);
+    --plumara-color-success-text: var(--plumara-palette-success-200);
+    --plumara-color-success-solid: var(--plumara-palette-success-400);
+    --plumara-color-success-solid-text: var(--plumara-palette-neutral-950);
+
+    --plumara-color-warning-surface: var(--plumara-palette-warning-950);
+    --plumara-color-warning-border: var(--plumara-palette-warning-700);
+    --plumara-color-warning-text: var(--plumara-palette-warning-200);
+    --plumara-color-warning-solid: var(--plumara-palette-warning-400);
+    --plumara-color-warning-solid-text: var(--plumara-palette-neutral-950);
+
+    --plumara-color-info-surface: var(--plumara-palette-accent-950);
+    --plumara-color-info-border: var(--plumara-palette-accent-700);
+    --plumara-color-info-text: var(--plumara-palette-accent-200);
+    --plumara-color-info-solid: var(--plumara-palette-accent-400);
+    --plumara-color-info-solid-text: var(--plumara-palette-neutral-950);
+  }
+}
+
+/*
+ * DARK — explicit. Wins over the light defaults on specificity, and over the
+ * preference block by being later with equal specificity.
+ */
+:root[data-theme="dark"] {
+  --plumara-color-surface: var(--plumara-palette-neutral-950);
+  --plumara-color-surface-sunken: var(--plumara-palette-neutral-1000);
+  --plumara-color-surface-raised: var(--plumara-palette-neutral-900);
+  --plumara-color-surface-overlay: var(--plumara-palette-neutral-900);
+  --plumara-color-backdrop: rgb(7 12 17 / 70%);
+
+  --plumara-color-text: var(--plumara-palette-neutral-100);
+  --plumara-color-text-muted: var(--plumara-palette-neutral-400);
+  --plumara-color-text-inverse: var(--plumara-palette-neutral-950);
+
+  --plumara-color-border: var(--plumara-palette-sand-800);
+  --plumara-color-border-strong: var(--plumara-palette-sand-500);
+
+  --plumara-color-focus-ring: var(--plumara-palette-accent-300);
+
+  --plumara-color-accent: var(--plumara-palette-accent-400);
+  --plumara-color-accent-hover: var(--plumara-palette-accent-300);
+  --plumara-color-accent-active: var(--plumara-palette-accent-200);
+  --plumara-color-accent-text: var(--plumara-palette-neutral-950);
+  --plumara-color-accent-subtle: var(--plumara-palette-accent-950);
+  --plumara-color-accent-subtle-text: var(--plumara-palette-accent-100);
+
+  --plumara-color-control-surface: var(--plumara-palette-neutral-900);
+  --plumara-color-control-border: var(--plumara-palette-sand-500);
+  --plumara-color-control-disabled-surface: var(--plumara-palette-neutral-800);
+  --plumara-color-control-disabled-text: var(--plumara-palette-neutral-400);
+
+  --plumara-color-danger-surface: var(--plumara-palette-danger-950);
+  --plumara-color-danger-border: var(--plumara-palette-danger-700);
+  --plumara-color-danger-text: var(--plumara-palette-danger-200);
+  --plumara-color-danger-solid: var(--plumara-palette-danger-400);
+  --plumara-color-danger-solid-text: var(--plumara-palette-neutral-950);
+  --plumara-color-danger-solid-hover: var(--plumara-palette-danger-300);
+
+  --plumara-color-success-surface: var(--plumara-palette-success-950);
+  --plumara-color-success-border: var(--plumara-palette-success-700);
+  --plumara-color-success-text: var(--plumara-palette-success-200);
+  --plumara-color-success-solid: var(--plumara-palette-success-400);
+  --plumara-color-success-solid-text: var(--plumara-palette-neutral-950);
+
+  --plumara-color-warning-surface: var(--plumara-palette-warning-950);
+  --plumara-color-warning-border: var(--plumara-palette-warning-700);
+  --plumara-color-warning-text: var(--plumara-palette-warning-200);
+  --plumara-color-warning-solid: var(--plumara-palette-warning-400);
+  --plumara-color-warning-solid-text: var(--plumara-palette-neutral-950);
+
+  --plumara-color-info-surface: var(--plumara-palette-accent-950);
+  --plumara-color-info-border: var(--plumara-palette-accent-700);
+  --plumara-color-info-text: var(--plumara-palette-accent-200);
+  --plumara-color-info-solid: var(--plumara-palette-accent-400);
+  --plumara-color-info-solid-text: var(--plumara-palette-neutral-950);
+}
+
+/*
+ * `color-scheme` tells the browser which way to paint the things CSS does not
+ * own: form control internals, scrollbars, and the canvas behind the page.
+ * Without it a dark UI keeps light scrollbars and flashes white on load.
+ */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * Respect a stated preference for less motion. Sitewide, once, rather than per
+ * component: a transition added later should not have to remember to opt in.
+ * Not `none` — a near-zero duration keeps transitionend handlers firing, so a
+ * component that waits for one does not hang.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --plumara-duration-fast: 0.01ms;
+    --plumara-duration-normal: 0.01ms;
+  }
+}

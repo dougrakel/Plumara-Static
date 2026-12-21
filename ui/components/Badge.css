@@ -1,0 +1,50 @@
+.plumara-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--plumara-space-2);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  line-height: 1.5rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--plumara-radius-full);
+}
+
+/* Every pair below is one the contrast suite checks by name in both themes —
+ * see PAIRS in tokens.test.ts. A new tone means a new pair there first. */
+.plumara-badge[data-tone="neutral"] {
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-surface-sunken);
+  border-color: var(--plumara-color-border);
+}
+
+.plumara-badge[data-tone="accent"] {
+  color: var(--plumara-color-accent-subtle-text);
+  background-color: var(--plumara-color-accent-subtle);
+  border-color: var(--plumara-color-info-border);
+}
+
+.plumara-badge[data-tone="success"] {
+  color: var(--plumara-color-success-text);
+  background-color: var(--plumara-color-success-surface);
+  border-color: var(--plumara-color-success-border);
+}
+
+.plumara-badge[data-tone="warning"] {
+  color: var(--plumara-color-warning-text);
+  background-color: var(--plumara-color-warning-surface);
+  border-color: var(--plumara-color-warning-border);
+}
+
+.plumara-badge[data-tone="danger"] {
+  color: var(--plumara-color-danger-text);
+  background-color: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-border);
+}
+
+@media (forced-colors: active) {
+  .plumara-badge {
+    border-color: canvastext;
+  }
+}

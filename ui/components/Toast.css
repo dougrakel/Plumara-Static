@@ -1,0 +1,95 @@
+.plumara-toast-region {
+  position: fixed;
+  right: var(--plumara-space-4);
+  bottom: var(--plumara-space-4);
+  z-index: var(--plumara-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--plumara-space-2);
+  width: min(24rem, calc(100vw - var(--plumara-space-6)));
+  /* The region spans a corner of the viewport but only its toasts are
+   * clickable — without this it would swallow clicks on whatever is beneath
+   * the empty space. Re-enabled on the toasts themselves below. */
+  pointer-events: none;
+}
+
+.plumara-toast-region__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--plumara-space-2);
+}
+
+.plumara-toast {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  padding: var(--plumara-space-3);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-sm);
+  pointer-events: auto;
+  border: 1px solid transparent;
+  border-radius: var(--plumara-radius-md);
+  box-shadow: var(--plumara-shadow-md);
+}
+
+.plumara-toast[data-tone="info"] {
+  color: var(--plumara-color-info-text);
+  background-color: var(--plumara-color-info-surface);
+  border-color: var(--plumara-color-info-border);
+}
+
+.plumara-toast[data-tone="success"] {
+  color: var(--plumara-color-success-text);
+  background-color: var(--plumara-color-success-surface);
+  border-color: var(--plumara-color-success-border);
+}
+
+.plumara-toast[data-tone="warning"] {
+  color: var(--plumara-color-warning-text);
+  background-color: var(--plumara-color-warning-surface);
+  border-color: var(--plumara-color-warning-border);
+}
+
+.plumara-toast[data-tone="danger"] {
+  color: var(--plumara-color-danger-text);
+  background-color: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-border);
+}
+
+.plumara-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.plumara-toast__title {
+  margin: 0 0 var(--plumara-space-1);
+  font-weight: var(--plumara-font-weight-semibold);
+}
+
+.plumara-toast__message {
+  /* Long identifiers and URLs must not push the toast off screen. */
+  overflow-wrap: anywhere;
+}
+
+.plumara-toast__dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 24px square: WCAG 2.5.8's minimum target, met by the button itself rather
+   * than relying on the space around it. */
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--plumara-font-size-lg);
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--plumara-radius-sm);
+}
+
+@media (forced-colors: active) {
+  .plumara-toast {
+    border-color: canvastext;
+  }
+}

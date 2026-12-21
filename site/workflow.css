@@ -1,0 +1,128 @@
+.plumara-workflow-guides__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.plumara-workflow-guides__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+  color: var(--plumara-color-text);
+  text-decoration: none;
+}
+
+.plumara-site .plumara-workflow-guides__link:hover { text-decoration: underline; }
+.plumara-guide-navigation { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.plumara-guide-navigation a { color: var(--plumara-color-text); }
+.plumara-guide-hero .plumara-eyebrow { margin-top: 2.5rem; }
+.plumara-guide-hero h1 { max-width: 20ch; font-family: var(--site-serif); font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.08; letter-spacing: -0.05em; font-weight: 400; margin-block: 1.5rem; }
+.plumara-guide-hero .plumara-hero__description { max-width: 66ch; }
+.plumara-guide-sections { max-width: 58rem; }
+.plumara-guide-section { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1.25rem; padding-block: 2.5rem; border-top: 1px solid var(--plumara-color-border); }
+.plumara-guide-section h2, .plumara-guide-launch h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 0; }
+.plumara-guide-section p, .plumara-guide-launch p { line-height: 1.8; max-width: 70ch; }
+.plumara-guide-launch { padding-block: 2.5rem; }
+
+@media (max-width: 48rem) {
+  .plumara-workflow-guides__links { grid-template-columns: 1fr; }
+  .plumara-guide-navigation { gap: 0.75rem; font-size: 0.85rem; }
+  .plumara-guide-section { grid-template-columns: 1fr; gap: 0.5rem; }
+  .plumara-guide-hero .plumara-hero__note { align-items: flex-start; }
+  .plumara-guide-hero .plumara-status-dot { flex-shrink: 0; margin-top: 0.35rem; }
+}
+
+.plumara-guide-comparison {
+  margin-block: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.plumara-guide-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .9375rem;
+}
+
+.plumara-guide-comparison caption {
+  margin-bottom: .75rem;
+  text-align: start;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.plumara-guide-comparison th,
+.plumara-guide-comparison td {
+  padding: clamp(.4rem, 1.5vw, 1rem);
+  border-bottom: 1px solid var(--plumara-color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.plumara-guide-comparison th:first-child { width: 25%; }
+.plumara-guide-comparison thead { background: var(--plumara-color-surface-sunken); }
+.plumara-guide-comparison p { margin-top: 1rem; }
+.plumara-guide-comparison a { text-decoration: underline; }
+
+.plumara-workflow-examples {
+  margin-block: 2.5rem;
+}
+
+.plumara-workflow-examples > p {
+  margin-block: .5rem 1.25rem;
+}
+
+.plumara-site .plumara-workflow-video {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.plumara-workflow-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--plumara-color-surface-sunken);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+}
+
+.plumara-workflow-video figcaption {
+  margin-top: .5rem;
+  color: var(--plumara-color-text-muted);
+  font-size: .875rem;
+}
+
+.plumara-platform-screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.plumara-audit-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plumara-platform-screenshots .plumara-audit-screenshot {
+  align-self: start;
+  transform: none;
+}
+
+.plumara-audit-screenshot a {
+  display: block;
+}
+
+.plumara-site .plumara-audit-screenshot a:focus-visible {
+  outline-offset: -4px;
+}
+
+.plumara-site .plumara-audit-screenshot figcaption {
+  font-size: .875rem;
+}

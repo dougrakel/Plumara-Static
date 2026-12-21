@@ -1,0 +1,283 @@
+/*
+ * The acceptance screen (1.3e).
+ *
+ * Every colour is a semantic token from `@plumara/ui`, never a literal: 1.1c lets
+ * a practice override those tokens within a contrast-checked palette, so a hex
+ * value here is a colour that would ignore the practice's own and could fail
+ * the contrast gate nothing re-checks at runtime.
+ */
+
+.plumara-legal__intro,
+.plumara-legal__note,
+.plumara-legal__settled {
+  color: var(--plumara-color-text-muted);
+  max-width: 68ch;
+}
+
+/* Drawn by `Notice`; what is left places it. */
+.plumara-legal__outstanding {
+  margin-block: var(--plumara-space-4);
+  max-width: 68ch;
+}
+
+.plumara-legal__list {
+  display: grid;
+  gap: var(--plumara-space-4);
+  list-style: none;
+  margin: var(--plumara-space-5) 0;
+  max-width: 74rem;
+  padding: 0;
+}
+
+.plumara-legal__document {
+  background: var(--plumara-color-surface);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  display: grid;
+  gap: var(--plumara-space-3);
+  justify-items: start;
+  min-width: 0;
+  padding: var(--plumara-space-4);
+}
+
+.plumara-legal__document-head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+}
+
+.plumara-legal__document-head h2 {
+  margin: 0;
+}
+
+.plumara-legal__facts {
+  display: grid;
+  gap: var(--plumara-space-1) var(--plumara-space-3);
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  width: 100%;
+}
+
+.plumara-legal__facts dt {
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-legal__facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+/* A SHA-256 is 64 characters with no spaces in it, so it has to be allowed to
+   break — left to itself it widens the whole page on a narrow window. */
+.plumara-legal__digest {
+  overflow-wrap: anywhere;
+}
+
+.plumara-legal__panel,
+.plumara-legal__reader {
+  min-width: 0;
+  width: 100%;
+}
+
+.plumara-legal__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  margin-block: var(--plumara-space-4);
+}
+
+.plumara-legal__contents {
+  background: var(--plumara-color-surface-sunken);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  padding: var(--plumara-space-4);
+  margin-block-end: var(--plumara-space-6);
+}
+
+.plumara-legal__contents p {
+  font-weight: var(--plumara-font-weight-semibold);
+  margin-block: 0 var(--plumara-space-3);
+}
+
+.plumara-legal__contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plumara-space-2) var(--plumara-space-5);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plumara-legal__contents a {
+  display: block;
+  padding-block: var(--plumara-space-1);
+  color: var(--plumara-color-text);
+  text-underline-offset: 0.2em;
+}
+
+.plumara-legal__contents,
+.plumara-legal__body :is(h3, h4) {
+  scroll-margin-block-start: calc(var(--sticky-offset, 0px) + var(--plumara-space-4));
+}
+
+/* One comfortable reading column. The page itself scrolls, never an inner box. */
+.plumara-legal__body,
+.plumara-legal__source {
+  color: var(--plumara-color-text);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-md);
+  line-height: 1.75;
+  max-width: 72ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.plumara-legal__body h3 {
+  font-size: var(--plumara-font-size-xl);
+  line-height: 1.35;
+  margin-block: 0 var(--plumara-space-5);
+}
+
+.plumara-legal__body h4 {
+  font-size: var(--plumara-font-size-lg);
+  line-height: 1.4;
+  border-top: 1px solid var(--plumara-color-border);
+  padding-block-start: var(--plumara-space-5);
+  margin-block: var(--plumara-space-6) var(--plumara-space-3);
+}
+
+.plumara-legal__body p {
+  margin-block: 0 var(--plumara-space-4);
+}
+
+.plumara-legal__body li {
+  padding-inline-start: var(--plumara-space-1);
+  margin-block: var(--plumara-space-2);
+}
+
+.plumara-legal__body blockquote {
+  margin: 0 0 var(--plumara-space-5);
+  padding: var(--plumara-space-4);
+  border-inline-start: 4px solid var(--plumara-color-warning-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-warning-surface);
+  color: var(--plumara-color-warning-text);
+}
+
+.plumara-legal__body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.plumara-legal__source {
+  font-family: var(--plumara-font-mono);
+  white-space: pre-wrap;
+  margin-block: var(--plumara-space-5);
+}
+
+.plumara-legal__contents a:focus-visible,
+.plumara-legal__body :is(h3, h4):focus {
+  outline: 2px solid var(--plumara-color-focus-ring);
+  outline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+  .plumara-legal__contents ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plumara-legal__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plumara-legal__facts dd {
+    margin-block-end: var(--plumara-space-2);
+  }
+}
+
+.plumara-legal__form {
+  border-top: 1px solid var(--plumara-color-border);
+  display: grid;
+  gap: var(--plumara-space-3);
+  justify-items: start;
+  padding-block-start: var(--plumara-space-4);
+  margin-block-start: var(--plumara-space-6);
+  max-width: 72ch;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* Drawn by `Notice`; what is left places it. */
+.plumara-legal__failure {
+  justify-items: start;
+  margin-block: var(--plumara-space-3);
+}
+
+.plumara-legal__error {
+  color: var(--plumara-color-danger-text);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.plumara-legal__table {
+  overflow-x: auto;
+  margin-block: var(--plumara-space-4);
+}
+
+.plumara-legal__table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.plumara-legal__table :is(th, td) {
+  border: 1px solid var(--plumara-color-border);
+  padding: var(--plumara-space-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.plumara-agreements {
+  padding-block: var(--plumara-space-6);
+  max-width: 74rem;
+}
+
+.plumara-agreements address {
+  font-style: normal;
+}
+
+.plumara-agreements .plumara-legal__document > h2 {
+  font-size: var(--plumara-font-size-xl);
+  line-height: 1.35;
+  margin-block: 0 var(--plumara-space-4);
+}
+
+.plumara-agreements__status {
+  border: 1px solid var(--plumara-color-warning-border);
+  background: var(--plumara-color-warning-surface);
+  padding: var(--plumara-space-4);
+  border-radius: var(--plumara-radius-md);
+  margin-block: var(--plumara-space-5);
+}
+
+.plumara-legal__consent {
+  display: flex;
+  align-items: start;
+  gap: var(--plumara-space-3);
+  line-height: 1.6;
+}
+
+.plumara-legal__consent input {
+  margin-block-start: 0.35em;
+}
+
+@media print {
+  .plumara-agreements :is(header, footer), .plumara-legal__tools, .plumara-legal__form {
+    display: none;
+  }
+}
+.plumara-legal__setup { margin-block: 1.5rem 2.5rem; }
+.plumara-legal__customer-schedule { margin-block: 1.5rem; overflow-wrap: anywhere; }
+.plumara-legal__detail-pair { display: contents; }
+.plumara-legal__review-draft { margin-block: 1.5rem; }
+.plumara-legal__setup select { min-height: 2.75rem; max-width: 100%; width: 100%; font: inherit; }
+.plumara-legal__history summary { min-height: 44px; padding: 10px 0; cursor: pointer; }

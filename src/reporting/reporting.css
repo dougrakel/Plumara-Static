@@ -1,0 +1,729 @@
+.plumara-report {
+  display: grid;
+  gap: var(--plumara-space-4);
+  padding-block-start: var(--plumara-space-3);
+  border-block-start: 1px solid var(--plumara-color-border);
+}
+
+.plumara-report-draft__case {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plumara-space-3) var(--plumara-space-5);
+  margin-block-end: var(--plumara-space-4);
+  padding: var(--plumara-space-4);
+  background: var(--plumara-color-surface-raised);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.plumara-report-draft__case > p { flex-basis: 100%; margin: 0; }
+.plumara-report-draft__actions { display: flex; flex-wrap: wrap; gap: var(--plumara-space-3); }
+.plumara-report__tabs { min-width: 0; }
+.plumara-report__tabs > .plumara-tabs__panel { display: grid; gap: var(--plumara-space-4); }
+.plumara-report__tabs h3, .plumara-report__tabs p { margin-block: 0; }
+.plumara-report > header h2 { margin: 0 0 var(--plumara-space-2); font-size: var(--plumara-font-size-xl); }
+.plumara-report__review-sections { display: grid; gap: var(--plumara-space-3); padding: 0; list-style: none; }
+.plumara-report__review-sections > li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plumara-space-3); }
+.plumara-report__assistance > summary { cursor: pointer; font-weight: var(--plumara-font-weight-semibold); }
+
+.plumara-report > header {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.plumara-report > header p,
+.plumara-report__field p,
+.plumara-report__save {
+  margin: 0;
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-report fieldset {
+  display: grid;
+  gap: var(--plumara-space-3);
+  min-width: 0;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-report legend,
+.plumara-report__field > label {
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-report__field {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-report__template-section > legend {
+  padding-inline: var(--plumara-space-2);
+  font-size: var(--plumara-font-size-lg);
+}
+
+.plumara-report__section-body {
+  display: grid;
+  gap: var(--plumara-space-4);
+  min-width: 0;
+  padding-inline-start: var(--plumara-space-4);
+  border-inline-start: 2px solid var(--plumara-color-border);
+}
+
+.plumara-report__section-body > p {
+  margin: 0;
+  max-width: 72ch;
+  line-height: 1.6;
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-report__field input[type="text"],
+.plumara-report__field textarea,
+.plumara-report__field select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.plumara-report__field textarea {
+  resize: vertical;
+}
+
+.plumara-report__attestation {
+  padding: var(--plumara-space-3);
+  border-left: 4px solid var(--plumara-color-accent);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-report__attestation label {
+  display: flex;
+  gap: var(--plumara-space-2);
+  align-items: flex-start;
+}
+
+.plumara-report__attestation input {
+  flex: 0 0 auto;
+  margin-block-start: 0.2rem;
+}
+
+.plumara-report__complete {
+  display: grid;
+  gap: var(--plumara-space-2);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-report--final dl,
+.plumara-report__addendum-form {
+  display: grid;
+  gap: var(--plumara-space-3);
+}
+
+.plumara-report__answer dt {
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-report__answer dd {
+  margin: var(--plumara-space-2) 0 0;
+  padding-inline-start: var(--plumara-space-4);
+  max-width: 72ch;
+  white-space: pre-wrap;
+}
+
+.plumara-report__method {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: var(--plumara-space-4);
+  background: var(--plumara-color-surface-raised);
+}
+
+.plumara-report__method > label {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  cursor: pointer;
+}
+
+.plumara-report__method > label:has(input:checked) {
+  border-color: var(--plumara-color-accent);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-report__method input { margin-block-start: 0.3rem; }
+.plumara-report__method small { display: block; margin-block-start: var(--plumara-space-2); color: var(--plumara-color-text-muted); line-height: 1.5; }
+.plumara-report-pdf, .plumara-report-pdf__review { display: grid; gap: var(--plumara-space-4); min-width: 0; }
+.plumara-report-pdf h3 { margin: 0; }
+.plumara-report-pdf__file { display: grid; gap: var(--plumara-space-2); min-width: 0; }
+.plumara-report-pdf__file input { max-width: 100%; }
+.plumara-report-pdf__attestation { display: flex; gap: var(--plumara-space-2); align-items: flex-start; }
+.plumara-report-pdf__attestation input { margin-block-start: 0.3rem; }
+
+/* Titles anchor the scan; supporting text sits one level beneath them. */
+.plumara-report__field > p,
+.plumara-report__addendum > :not(h5),
+.plumara-report__support > section > p,
+.plumara-report__support .plumara-credential-block dd {
+  margin-inline-start: var(--plumara-space-4);
+  line-height: 1.65;
+}
+
+.plumara-report__field { gap: var(--plumara-space-2); }
+.plumara-report__addendum > p:first-of-type { white-space: pre-wrap; max-width: 72ch; }
+.plumara-report__support > section > p { margin-block: 0; }
+
+@media (max-width: 36rem) {
+  .plumara-report__method { grid-template-columns: minmax(0, 1fr); }
+}
+
+.plumara-report__hash {
+  overflow-wrap: anywhere;
+  font-family: var(--plumara-font-mono);
+  font-size: var(--plumara-font-size-sm);
+}
+
+/* Long credential labels must not squeeze their values to zero width in the
+ * report's narrower supporting column. Stack each answer below its label,
+ * with the existing rule below the answer. */
+.plumara-report__support .plumara-credential-block dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.plumara-report__support .plumara-credential-block dt {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+.plumara-report__addendum {
+  padding: var(--plumara-space-3);
+  border-left: 4px solid var(--plumara-color-accent);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-report__addendum-form textarea,
+.plumara-report__addendum-form select {
+  width: 100%;
+}
+
+.plumara-report__receipts {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-report__receipts ol {
+  display: grid;
+  gap: var(--plumara-space-2);
+  margin: 0;
+  padding-inline-start: var(--plumara-space-5);
+}
+
+.plumara-finding-choice {
+  display: grid;
+  gap: var(--plumara-space-2);
+  min-width: 0;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-finding-choice__description {
+  margin: 0;
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-finding-choice__option {
+  display: flex;
+  gap: var(--plumara-space-2);
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+.plumara-finding-choice__option input {
+  flex: 0 0 auto;
+  margin-block-start: 0.2rem;
+}
+
+.plumara-finding-choice__definition {
+  display: block;
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-finding-trail {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-finding-trail > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.plumara-finding-trail > header h5,
+.plumara-finding-trail p {
+  margin: 0;
+}
+
+.plumara-finding-trail__steps {
+  display: grid;
+  gap: var(--plumara-space-2);
+  margin: 0;
+  padding-inline-start: var(--plumara-space-5);
+}
+
+.plumara-finding-trail__step {
+  min-width: 0;
+}
+
+.plumara-finding-trail__what,
+.plumara-finding-trail__who {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.plumara-finding-trail__who {
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-finding-ack {
+  display: grid;
+  gap: var(--plumara-space-2);
+  justify-items: start;
+}
+
+.plumara-finding-ack p {
+  margin: 0;
+}
+
+.plumara-finding-ack__done {
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-report__acknowledgment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-accent);
+  border-radius: var(--plumara-radius-lg);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-report__acknowledgment h5 {
+  margin: 0 0 var(--plumara-space-2);
+  font-size: var(--plumara-font-size-lg);
+}
+
+.plumara-report__acknowledgment p { margin: 0; }
+
+/*
+ * What stands where the action was, once the board's freshest listing no longer
+ * owes one (4.4c). Muted rather than a warning: nothing went wrong — the
+ * question was answered, by a colleague or by a telephone call.
+ */
+.plumara-finding-ack__closed {
+  max-width: 68ch;
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-findings-awaiting {
+  display: grid;
+  gap: var(--plumara-space-3);
+  margin-block-end: var(--plumara-space-5);
+  padding: var(--plumara-space-4);
+  border: 2px solid var(--plumara-color-accent);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-findings-awaiting__heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.plumara-findings-awaiting__heading h2 {
+  margin: 0;
+}
+
+.plumara-findings-awaiting p {
+  margin: 0;
+}
+
+.plumara-findings-awaiting__list {
+  display: grid;
+  gap: var(--plumara-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plumara-findings-awaiting__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface);
+}
+
+.plumara-findings-awaiting__what {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-findings-awaiting__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: flex-start;
+}
+
+.plumara-findings-awaiting__identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: var(--plumara-space-4);
+  flex-basis: 100%;
+  min-width: 0;
+  padding: var(--plumara-space-2) var(--plumara-space-3);
+}
+
+.plumara-findings-awaiting__identity > div { display: grid; gap: var(--plumara-space-1); min-width: 0; }
+.plumara-findings-awaiting__identity span { font-size: var(--plumara-font-size-sm); color: var(--plumara-color-text-muted); }
+.plumara-findings-awaiting__identity strong { font-weight: var(--plumara-font-weight-medium); overflow-wrap: anywhere; }
+.plumara-findings-awaiting__identity-status { flex-basis: 100%; color: var(--plumara-color-text-muted); }
+
+@media (max-width: 48rem) {
+  .plumara-findings-awaiting__identity { grid-template-columns: minmax(0, 1fr); gap: var(--plumara-space-2); }
+}
+
+/* The phone calls the escalation chain has asked for (4.3c). The awaiting
+   board's shape — a bordered region above the worklist — because they are the
+   same kind of thing at two urgencies, and a reader should not have to learn a
+   second layout to read the more urgent one. */
+.plumara-phone-tasks {
+  display: grid;
+  gap: var(--plumara-space-3);
+  margin-block-end: var(--plumara-space-5);
+  padding: var(--plumara-space-4);
+  border: 2px solid var(--plumara-color-warning-solid);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-phone-tasks__heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.plumara-phone-tasks__heading h2 {
+  margin: 0;
+}
+
+.plumara-phone-tasks p {
+  margin: 0;
+}
+
+.plumara-phone-tasks__list {
+  display: grid;
+  gap: var(--plumara-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plumara-phone-tasks__item {
+  display: grid;
+  gap: var(--plumara-space-3);
+  min-width: 0;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface);
+}
+
+.plumara-phone-tasks__what {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-phone-tasks__where {
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-phone-tasks__form {
+  display: grid;
+  gap: var(--plumara-space-3);
+  justify-items: start;
+}
+
+.plumara-phone-tasks__form fieldset {
+  display: grid;
+  gap: var(--plumara-space-2);
+  margin: 0;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-phone-tasks__choice {
+  display: grid;
+  gap: var(--plumara-space-1);
+}
+
+.plumara-phone-tasks__choice label {
+  display: flex;
+  gap: var(--plumara-space-2);
+  align-items: baseline;
+}
+
+.plumara-phone-tasks__detail {
+  padding-inline-start: var(--plumara-space-5);
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-phone-tasks__done {
+  font-weight: var(--plumara-font-weight-medium);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4.5 — the findings boards became lists of disclosures, and the report moved
+ * to its own address. What follows draws the collapsed row, the summary behind
+ * it, and the link out.
+ * ------------------------------------------------------------------------ */
+
+.plumara-findings-awaiting__toggle,
+.plumara-phone-tasks__toggle {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--plumara-space-3);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-md);
+  color: var(--plumara-color-text);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-findings-awaiting__toggle:hover,
+.plumara-phone-tasks__toggle:hover {
+  background-color: var(--plumara-color-surface-sunken);
+}
+
+.plumara-findings-awaiting__toggle:focus-visible,
+.plumara-phone-tasks__toggle:focus-visible {
+  outline: var(--plumara-focus-ring-width) solid var(--plumara-color-focus-ring);
+  outline-offset: var(--plumara-focus-ring-offset);
+}
+
+.plumara-findings-awaiting__what,
+.plumara-phone-tasks__what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.plumara-findings-awaiting__waited,
+.plumara-phone-tasks__waited {
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+/* Decorative: the button's own `aria-expanded` is what carries the state. */
+.plumara-findings-awaiting__chevron,
+.plumara-phone-tasks__chevron {
+  flex-shrink: 0;
+  font-size: var(--plumara-font-size-lg);
+  line-height: 1;
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-findings-awaiting__summary,
+.plumara-phone-tasks__summary {
+  display: grid;
+  gap: var(--plumara-space-3);
+  justify-items: start;
+  padding: var(--plumara-space-3);
+  padding-block-start: 0;
+}
+
+.plumara-findings-awaiting__summary > p,
+.plumara-phone-tasks__summary > p {
+  margin-block: 0;
+}
+
+.plumara-findings-awaiting__item--review { align-items: center; }
+.plumara-findings-awaiting__item--review > .plumara-findings-awaiting__toggle { flex: 1 1 24rem; width: auto; }
+.plumara-findings-awaiting__item--review > .plumara-findings-awaiting__summary { flex-basis: 100%; }
+
+.plumara-report-page__back {
+  margin-block: 0 var(--plumara-space-4);
+}
+
+.plumara-report--final {
+  container-type: inline-size;
+  min-width: 0;
+  border-block-start: 0;
+}
+
+.plumara-report--final > header {
+  padding: var(--plumara-space-5);
+  background: var(--plumara-color-surface-raised);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+}
+
+.plumara-report--final > header h4 {
+  margin: 0 0 var(--plumara-space-2);
+  font-size: var(--plumara-font-size-xl);
+}
+
+.plumara-report__layout,
+.plumara-report__clinical,
+.plumara-report__support {
+  display: grid;
+  gap: var(--plumara-space-4);
+  min-width: 0;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
+.plumara-report__layout { align-items: start; }
+
+.plumara-report__section,
+.plumara-report__clinical > .plumara-report__addendum-form,
+.plumara-report__support > section {
+  margin: 0;
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+  background: var(--plumara-color-surface-raised);
+}
+
+.plumara-report__clinical h5,
+.plumara-report__support > section > h5 {
+  margin: 0 0 var(--plumara-space-3);
+  font-size: var(--plumara-font-size-lg);
+}
+
+.plumara-report__clinical { gap: var(--plumara-space-5); }
+.plumara-report__section > dl {
+  margin: 0;
+  padding-inline-start: var(--plumara-space-4);
+  border-inline-start: 2px solid var(--plumara-color-border);
+  gap: var(--plumara-space-5);
+}
+.plumara-report__patient { display: flex; flex-wrap: wrap; align-items: center; gap: var(--plumara-space-2) var(--plumara-space-4); margin-bottom: var(--plumara-space-3); }
+.plumara-report__patient .plumara-patient-link { font-weight: var(--plumara-font-weight-semibold); }
+.plumara-report__answer dd { line-height: 1.65; }
+.plumara-report__downloads { display: grid; gap: var(--plumara-space-3); }
+.plumara-report__support .plumara-report__hash { color: var(--plumara-color-text-muted); }
+
+@container (max-width: 36rem) {
+  .plumara-report__section > dl { padding-inline-start: var(--plumara-space-3); }
+  .plumara-report__answer dd { padding-inline-start: var(--plumara-space-2); }
+}
+
+@media (max-width: 36rem) {
+  .plumara-report__section-body { padding-inline-start: var(--plumara-space-3); }
+}
+
+@container (min-width: 56rem) {
+  .plumara-report__layout { grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); }
+}
+
+@media print {
+  .plumara-report__layout { display: block; }
+  .plumara-report__section { break-inside: avoid; }
+}
+
+/* See `a11y.css`: an author `display` outranks the UA rule for `hidden`. */
+.plumara-report-pdf__preview { margin-block: var(--plumara-space-4); }
+.plumara-report-pdf__preview iframe { display: block; width: 100%; height: min(65vh, 50rem); min-height: 20rem; border: 1px solid var(--plumara-color-border); border-radius: var(--plumara-radius-md); background: var(--plumara-color-surface); }
+
+.plumara-findings-awaiting__summary[hidden],
+.plumara-phone-tasks__summary[hidden] {
+  display: none;
+}
+
+/*
+ * 4.5 — the identifying fact each row carries, so one collapsed row is not the
+ * next. It takes the room left over and truncates rather than wrapping the
+ * header onto a second line; the whole value is in the summary behind it.
+ */
+.plumara-findings-awaiting__flagged,
+.plumara-phone-tasks__practice {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--plumara-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plumara-findings-awaiting__waited,
+.plumara-phone-tasks__waited {
+  flex-shrink: 0;
+}
+
+@media (max-width: 36rem) {
+  .plumara-findings-awaiting__toggle {
+    align-items: flex-start;
+  }
+
+  .plumara-findings-awaiting__what {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plumara-findings-awaiting__what > .plumara-badge {
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .plumara-findings-awaiting__flagged {
+    flex: none;
+    white-space: normal;
+    overflow: visible;
+  }
+}

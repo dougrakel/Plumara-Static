@@ -1,0 +1,62 @@
+/*
+ * Measure is capped in `ch` rather than `rem`: these are paragraphs, and a
+ * refusal running the full width of a 27-inch reading-room display is one
+ * nobody finishes. 68ch is the width the feature stylesheets had already
+ * converged on by hand.
+ */
+.plumara-notice {
+  display: grid;
+  gap: var(--plumara-space-2);
+  justify-items: start;
+  max-width: 68ch;
+  padding: var(--plumara-space-3);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-sm);
+  line-height: var(--plumara-line-height-normal);
+  border: 1px solid transparent;
+  border-radius: var(--plumara-radius-md);
+}
+
+/* The notice owns its own rhythm, so prose dropped inside it does not bring
+ * the browser's default paragraph margins along and double the gap. */
+.plumara-notice > :is(p, h2, h3, h4, ul, ol) {
+  margin-block: 0;
+}
+
+.plumara-notice__title {
+  font-weight: var(--plumara-font-weight-semibold);
+}
+
+/* Every pair below is checked by name in both themes — see PAIRS in
+ * tokens.test.ts. A new tone means a new pair there first. */
+.plumara-notice[data-tone="info"] {
+  color: var(--plumara-color-info-text);
+  background-color: var(--plumara-color-info-surface);
+  border-color: var(--plumara-color-info-border);
+}
+
+.plumara-notice[data-tone="success"] {
+  color: var(--plumara-color-success-text);
+  background-color: var(--plumara-color-success-surface);
+  border-color: var(--plumara-color-success-border);
+}
+
+.plumara-notice[data-tone="warning"] {
+  color: var(--plumara-color-warning-text);
+  background-color: var(--plumara-color-warning-surface);
+  border-color: var(--plumara-color-warning-border);
+}
+
+.plumara-notice[data-tone="danger"] {
+  color: var(--plumara-color-danger-text);
+  background-color: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-border);
+}
+
+/* In forced colours the tint is dropped by the OS, taking the only thing that
+ * separated one tone from the next. The border is what survives. */
+@media (forced-colors: active) {
+  .plumara-notice {
+    border-color: canvastext;
+  }
+}

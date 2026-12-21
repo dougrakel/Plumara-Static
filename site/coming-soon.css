@@ -1,0 +1,16 @@
+body { margin: 0; background: var(--plumara-color-surface); }
+.plumara-coming-soon { min-height: 38rem; }
+.plumara-coming-soon__card { position: relative; padding: 1.75rem 2rem 2rem; background: var(--plumara-color-surface-raised); border: 1px solid var(--plumara-color-border); border-radius: var(--plumara-radius-lg); box-shadow: var(--plumara-shadow-lg); transform: rotate(-2deg); text-align: center; }
+.plumara-coming-soon__card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--plumara-color-border); }
+.plumara-coming-soon__pill { padding: 0.25rem 0.6rem; border: 1px solid var(--plumara-color-border); border-radius: var(--plumara-radius-full); font-size: 0.65rem; color: var(--plumara-color-text-muted); }
+.plumara-coming-soon__symbol { margin: 2rem auto 1.5rem; width: 7rem; height: 7rem; display: grid; place-items: center; border: 1px solid var(--plumara-color-border); border-radius: 50%; background: var(--plumara-color-accent-subtle); }
+.plumara-coming-soon__symbol img { width: 4.5rem; height: 4.5rem; border-radius: var(--plumara-radius-lg); }
+.plumara-coming-soon__card > .plumara-eyebrow { justify-content: center; }
+.plumara-coming-soon__card h2 { margin: 1rem 0; font-size: clamp(2rem, 3.1vw, 3rem); }
+.plumara-coming-soon__card > p:last-of-type { font-size: 0.85rem; color: var(--plumara-color-text-muted); }
+.plumara-coming-soon__lines { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; }
+.plumara-coming-soon__lines span { width: 3rem; height: 0.2rem; background: var(--plumara-color-border); border-radius: var(--plumara-radius-md); }
+.plumara-coming-soon__lines span:first-child { background: var(--plumara-color-accent); }
+@media (max-width: 45rem) {
+  .plumara-coming-soon__card { padding: 1.25rem; }
+}

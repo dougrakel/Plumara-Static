@@ -1,0 +1,16 @@
+.plumara-worklist-overview { display: grid; gap: var(--plumara-space-4); }
+.plumara-worklist-overview p, .plumara-worklist-overview h2 { margin: 0; }
+.plumara-worklist-overview__scope { color: var(--plumara-color-text-muted); }
+.plumara-worklist-overview__metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--plumara-space-4); }
+.plumara-worklist-overview__metrics button { display: grid; gap: var(--plumara-space-2); text-align: left; padding: var(--plumara-space-5); border: 1px solid var(--plumara-color-border); border-radius: var(--plumara-radius-md); background: var(--plumara-color-surface-raised); color: var(--plumara-color-text); font: inherit; cursor: pointer; }
+.plumara-worklist-overview__metrics button:hover { background: var(--plumara-color-accent-subtle); }
+.plumara-worklist-overview__metrics button:focus-visible { outline: 3px solid var(--plumara-color-focus-ring); outline-offset: 3px; }
+.plumara-worklist-overview__metrics strong { font-size: var(--plumara-font-size-2xl); }
+.plumara-worklist-overview__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--plumara-space-4); }
+.plumara-worklist-overview__cases { list-style: none; padding: 0; display: grid; gap: var(--plumara-space-3); overflow-wrap: anywhere; }
+.plumara-worklist-overview__cases li { display: grid; gap: var(--plumara-space-2); border-bottom: 1px solid var(--plumara-color-border); padding-bottom: var(--plumara-space-3); }
+.plumara-worklist-overview__panels ol { display: grid; gap: var(--plumara-space-4); padding-left: var(--plumara-space-5); }
+@media (max-width: 48rem) {
+  .plumara-worklist-overview__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plumara-worklist-overview__panels { grid-template-columns: 1fr; }
+}

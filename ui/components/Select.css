@@ -1,0 +1,20 @@
+/*
+ * The select keeps its native appearance on purpose.
+ *
+ * `appearance: none` would mean drawing the disclosure arrow ourselves, and
+ * the only ways to do that are a background-image data URI or a pseudo-element
+ * — the first hard-codes a colour outside tokens.css (which the colour gate
+ * refuses, correctly), and both then have to be re-themed for dark mode and
+ * for forced-colors. The platform arrow already tracks `color-scheme`, which
+ * tokens.css sets. So: style the box, leave the control to the OS.
+ */
+
+.plumara-select {
+  /* Room for the platform's arrow, which draws inside the padding box. */
+  padding-right: var(--plumara-space-2);
+  cursor: pointer;
+}
+
+.plumara-select:disabled {
+  cursor: not-allowed;
+}

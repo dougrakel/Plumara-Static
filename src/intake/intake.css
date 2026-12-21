@@ -1,0 +1,898 @@
+.plumara-intake {
+  display: grid;
+  gap: var(--plumara-space-5);
+  width: min(100%, 76rem);
+}
+
+.plumara-intake__payment-placeholder {
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: 0.5rem;
+}
+
+.plumara-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+  max-width: 52rem;
+}
+
+.plumara-previews__item {
+  margin: 0;
+  border: 1px solid var(--plumara-color-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #0f172a; /* plumara-color-gate:allow fixed dark diagnostic-image canvas */
+}
+
+.plumara-previews__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 18rem;
+  object-fit: contain;
+}
+
+.plumara-previews__item figcaption {
+  padding: 0.5rem;
+  color: var(--plumara-color-danger-solid-text);
+  background: var(--plumara-color-danger-solid);
+  font-size: 0.8125rem;
+  font-weight: var(--plumara-font-weight-bold);
+  text-align: center;
+}
+
+.plumara-intake__lede {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-intake__decision {
+  padding: var(--plumara-space-5);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+  background: var(--plumara-color-surface);
+}
+
+.plumara-intake__section-heading,
+.plumara-intake__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plumara-space-3);
+}
+
+.plumara-intake__section-heading h2,
+.plumara-intake__step-heading,
+.plumara-intake__decision h3 {
+  margin: 0;
+}
+
+.plumara-intake__steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--plumara-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.plumara-intake__steps li {
+  display: flex;
+  gap: var(--plumara-space-2);
+  align-items: center;
+  padding: var(--plumara-space-3);
+  border-bottom: 3px solid var(--plumara-color-border);
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-intake__steps li[aria-current="step"] {
+  border-color: var(--plumara-color-accent);
+  color: var(--plumara-color-text);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-intake__steps li span {
+  display: inline-grid;
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-intake__save {
+  min-height: 2.75rem;
+  padding: var(--plumara-space-3) var(--plumara-space-4);
+  border-left: 4px solid var(--plumara-color-accent);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-intake__stack {
+  display: grid;
+  gap: var(--plumara-space-5);
+}
+
+.plumara-intake__panel {
+  display: grid;
+  gap: var(--plumara-space-5);
+}
+
+.plumara-intake__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--plumara-space-4);
+}
+
+.plumara-intake__grid > .plumara-field {
+  min-width: 0;
+}
+
+.plumara-intake__grid .plumara-control {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.plumara-intake__choices {
+  display: grid;
+  gap: var(--plumara-space-3);
+  min-width: 0;
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-intake__choices legend {
+  padding: 0 var(--plumara-space-2);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-intake__choice,
+.plumara-intake__choice label {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.plumara-intake__choice {
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  cursor: pointer;
+}
+
+.plumara-intake__choice:has(input:checked) {
+  border-color: var(--plumara-color-accent);
+  background: var(--plumara-color-accent-subtle);
+}
+
+.plumara-intake__choice input[type="radio"],
+.plumara-intake__choice input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  accent-color: var(--plumara-color-accent);
+}
+
+.plumara-intake__choice span {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-intake__choice small,
+.plumara-intake__hint {
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-intake__choice--addon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem);
+}
+
+.plumara-intake__textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.plumara-intake__field-error {
+  margin: calc(var(--plumara-space-3) * -1) 0 0;
+  color: var(--plumara-color-danger-text);
+}
+
+.plumara-dicom {
+  display: grid;
+  gap: var(--plumara-space-4);
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-dicom h3,
+.plumara-dicom h4,
+.plumara-dicom p {
+  margin: 0;
+}
+
+.plumara-dicom__pickers,
+.plumara-dicom__ready,
+.plumara-dicom__progress,
+.plumara-dicom__timeline li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: center;
+}
+
+.plumara-dicom__warning {
+  grid-column: 1 / -1;
+  border-inline-start: 0.25rem solid var(--plumara-color-warning-border);
+  padding-inline-start: var(--plumara-space-3);
+}
+
+.plumara-dicom__warning p,
+.plumara-dicom__warning ul {
+  margin-block: var(--plumara-space-2) 0;
+}
+
+.plumara-intake__study-list {
+  margin: 0;
+  padding-inline-start: var(--plumara-space-5);
+}
+
+.plumara-download {
+  display: grid;
+  gap: var(--plumara-space-3);
+  align-items: start;
+  margin-block: var(--plumara-space-4);
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-download code {
+  overflow-wrap: anywhere;
+}
+
+.plumara-download button,
+.plumara-download a {
+  width: fit-content;
+}
+
+.plumara-dicom__picker {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface);
+  cursor: pointer;
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-dicom__picker:hover {
+  border-color: var(--plumara-color-accent);
+}
+
+.plumara-dicom__picker:has(+ .plumara-dicom__file:focus) {
+  outline: 3px solid var(--plumara-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.plumara-dicom__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.plumara-dicom__ready,
+.plumara-dicom__timeline {
+  display: grid;
+  gap: var(--plumara-space-3);
+  padding: var(--plumara-space-3);
+  background: var(--plumara-color-surface-sunken);
+}
+
+.plumara-dicom__progress progress {
+  width: min(100%, 30rem);
+  height: 0.9rem;
+  accent-color: var(--plumara-color-accent);
+}
+
+.plumara-dicom__timeline ol {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.plumara-dicom__timeline li {
+  justify-content: space-between;
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface);
+}
+
+.plumara-intake__draft-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--plumara-space-3);
+  margin-top: var(--plumara-space-3);
+}
+
+.plumara-intake__draft-list article {
+  min-width: 0;
+  padding: var(--plumara-space-4);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-intake__draft-list h3,
+.plumara-intake__draft-list p {
+  margin-top: 0;
+}
+
+.plumara-intake__review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-border);
+}
+
+.plumara-intake__review div {
+  min-width: 0;
+  padding: var(--plumara-space-3);
+  background: var(--plumara-color-surface);
+}
+
+.plumara-intake__review dt {
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-intake__review dd {
+  overflow-wrap: anywhere;
+  margin: var(--plumara-space-1) 0 0;
+  white-space: pre-wrap;
+}
+
+.plumara-intake--review {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  width: 100%;
+}
+
+.plumara-intake__review-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+  border: 1px solid var(--plumara-color-border);
+  border-radius: .4rem;
+}
+
+.plumara-intake__review-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.plumara-intake__review-table caption {
+  padding: .75rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.plumara-intake__review-table th,
+.plumara-intake__review-table td {
+  min-width: 7rem;
+  overflow-wrap: anywhere;
+}
+
+.plumara-intake--review .plumara-dialog {
+  width: min(42rem, calc(100vw - var(--plumara-space-6)));
+  max-height: calc(100dvh - var(--plumara-space-6));
+}
+
+.plumara-intake__review-detail {
+  display: grid;
+  gap: var(--plumara-space-4);
+}
+
+.plumara-intake__review-detail .plumara-intake__review > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.plumara-intake__review-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--plumara-color-border);
+}
+
+.plumara-intake__review-submit.plumara-ui-button {
+  color: var(--plumara-color-success-solid-text);
+  background: var(--plumara-color-success-solid);
+  border-color: var(--plumara-color-success-solid);
+}
+
+.plumara-intake__review-submit.plumara-ui-button:hover:not(:disabled) {
+  background: var(--plumara-color-success-text);
+}
+
+.plumara-intake--review h2:focus-visible {
+  outline: 2px solid var(--plumara-color-focus-ring);
+  outline-offset: .2rem;
+}
+
+.plumara-intake__decision {
+  border-left: 4px solid var(--plumara-color-accent);
+}
+
+.plumara-worklist {
+  display: grid;
+  gap: var(--plumara-space-4);
+  min-width: 0;
+}
+
+.plumara-worklist__columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(17rem, 1fr));
+  gap: var(--plumara-space-3);
+  align-items: start;
+  overflow-x: auto;
+  padding-block-end: var(--plumara-space-2);
+}
+
+.plumara-worklist__column {
+  display: grid;
+  min-width: 0;
+  gap: var(--plumara-space-3);
+  padding: var(--plumara-space-3);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+  background: var(--plumara-color-surface-sunken);
+}
+
+/*
+ * The board's own header rules used to live here, matched as `.plumara-worklist__case
+ * > header`. Both targets are gone and the selector was actively harmful:
+ * an element selector inside a class raises specificity to (0,1,1), which beat
+ * `.plumara-worklist__case-header` (0,1,0) and quietly held the case header at
+ * `display: flex` while its own rule asked for a four-column grid. Measured in a
+ * browser: `getComputedStyle` returned the *specified* track list rather than
+ * used pixel widths, which is what a non-grid container reports, and every
+ * column's x moved with the length of the patient's name.
+ *
+ * The column's header went with the status columns becoming tabs — the tab
+ * carries the label and the count now.
+ */
+
+.plumara-worklist__column h2,
+.plumara-worklist__case h3,
+.plumara-worklist__case h4,
+.plumara-worklist__case p {
+  margin-block: 0;
+}
+
+.plumara-worklist__empty {
+  color: var(--plumara-color-text-muted);
+}
+
+/* The full case card sits inside the shared review dialog. */
+.plumara-worklist__case {
+  display: grid;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--plumara-radius-md);
+  background: transparent;
+}
+
+
+.plumara-worklist__owner {
+  color: var(--plumara-color-text-muted);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+/* Case actions retain their natural width and wrap within the popup. */
+.plumara-worklist__controls {
+  display: grid;
+  gap: var(--plumara-space-4);
+  justify-items: start;
+}
+
+.plumara-worklist__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: center;
+}
+
+.plumara-worklist__assignment {
+  display: grid;
+  gap: var(--plumara-space-1);
+  justify-items: start;
+  max-width: 100%;
+}
+
+.plumara-worklist__assignment > label {
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-worklist__assignment-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: center;
+  max-width: 100%;
+}
+
+/*
+ * `.plumara-control` is `width: 100%` by design — it is normally the only thing
+ * on its row in a form. Here it shares a row with the button that acts on it,
+ * so it is sized to hold a full email address and no more.
+ */
+.plumara-worklist__assignment-row .plumara-control {
+  width: auto;
+  min-width: min(20rem, 100%);
+}
+
+.plumara-worklist__timeline {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding-block-start: var(--plumara-space-3);
+  border-block-start: 1px solid var(--plumara-color-border);
+}
+
+.plumara-worklist__timeline ol {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.plumara-worklist__timeline li {
+  display: grid;
+  gap: var(--plumara-space-1);
+}
+
+.plumara-worklist__timeline time {
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+@media (max-width: 52rem) {
+  .plumara-intake__steps,
+  .plumara-intake__grid,
+  .plumara-intake__review {
+    grid-template-columns: 1fr;
+  }
+
+  .plumara-intake__steps li {
+    display: none;
+  }
+
+  .plumara-intake__steps li[aria-current="step"] {
+    display: flex;
+  }
+
+  .plumara-intake__choice--addon {
+    grid-template-columns: 1fr;
+  }
+
+  .plumara-worklist__columns {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+  }
+}
+
+.plumara-deadline {
+  display: inline-block;
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+.plumara-deadline--overdue {
+  color: var(--plumara-color-danger-text);
+}
+
+.plumara-deadline--claimed,
+.plumara-deadline--settled,
+.plumara-deadline--unknown {
+  color: var(--plumara-color-text-muted);
+  font-weight: 400;
+}
+
+.plumara-freshness {
+  margin: 0;
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-freshness--stale {
+  color: var(--plumara-color-danger-text);
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+/*
+ * The freshness Refresh was a hand-rolled button skin — its own border, radius,
+ * padding and cursor, at the same specificity as `.plumara-ui-button` and therefore
+ * decided by whichever stylesheet the bundler emitted last. It is a `Button`
+ * now, so the class carries nothing and is kept only as the hook the boards
+ * pass through.
+ */
+
+.plumara-worklist__deadline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: center;
+}
+
+.plumara-intake__premium {
+  font-weight: var(--plumara-font-weight-bold);
+}
+
+/* 4.5 — sort and filter, over the cases already loaded. */
+.plumara-worklist__controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.plumara-worklist__control {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-worklist__control label {
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-worklist__control :is(input, select) {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0 var(--plumara-space-2);
+  font: inherit;
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-control-surface);
+  border: 1px solid var(--plumara-color-control-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-worklist__clear {
+  min-height: 2.25rem;
+  padding: 0 var(--plumara-space-3);
+  font: inherit;
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text);
+  cursor: pointer;
+  background: var(--plumara-color-surface);
+  border: 1px solid var(--plumara-color-border-strong);
+  border-radius: var(--plumara-radius-md);
+}
+
+/*
+ * What the list underneath can and cannot be trusted to be. A warning surface
+ * rather than a quiet note: a re-sorted clinical queue no longer pins a STAT
+ * first, and the board says so where the reader is looking.
+ */
+/* Drawn by `Notice`; what is left places it. */
+/* Drawn by `Notice`; what is left places it. */
+.plumara-worklist__scope {
+  margin-block: 0;
+}
+
+/* The column is a tab panel now: it no longer draws its own box. */
+.plumara-worklist__column {
+  display: grid;
+  min-width: 0;
+  gap: var(--plumara-space-3);
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+/* The full card sits inside the same popup shell as Intake Review. */
+.plumara-worklist .plumara-dialog {
+  width: min(42rem, calc(100vw - var(--plumara-space-6)));
+  max-height: calc(100dvh - var(--plumara-space-6));
+}
+
+.plumara-worklist__table { margin: 0; }
+.plumara-worklist__patient {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--plumara-color-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+  cursor: pointer;
+}
+.plumara-worklist__patient:hover { text-decoration-thickness: 2px; }
+.plumara-worklist__patient:focus-visible {
+  outline: 2px solid var(--plumara-color-focus-ring);
+  outline-offset: 3px;
+}
+.plumara-worklist__row-message { margin-block: .5rem 0; font-weight: 400; }
+.plumara-worklist__row-message[role="alert"] { color: var(--plumara-color-danger-text); }
+.plumara-worklist__case-header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--plumara-space-3);
+  padding: var(--plumara-space-4);
+  color: var(--plumara-color-text);
+  background: var(--plumara-color-surface-sunken);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+.plumara-worklist__case-header[data-tier="stat_business_day"] {
+  background: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-border);
+}
+.plumara-worklist__case-header[data-tier="priority_24h"] {
+  background: var(--plumara-color-warning-surface);
+  border-color: var(--plumara-color-warning-border);
+}
+.plumara-worklist__case-header[data-tier="expedited_72h"] {
+  background: var(--plumara-color-info-surface);
+  border-color: var(--plumara-color-info-border);
+}
+.plumara-worklist__case-identity,
+.plumara-worklist__case-column--end { grid-column: 1 / -1; }
+.plumara-worklist__actions .plumara-ui-button[data-variant="primary"] {
+  color: var(--plumara-color-success-solid-text);
+  background: var(--plumara-color-success-solid);
+}
+.plumara-worklist__actions .plumara-ui-button[data-variant="primary"]:hover:not(:disabled) {
+  background: var(--plumara-color-success-text);
+}
+.plumara-worklist__actions .plumara-ui-button[data-variant="secondary"] {
+  color: var(--plumara-color-danger-text);
+  background: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-text);
+}
+.plumara-worklist__actions .plumara-ui-button[data-variant="secondary"]:hover:not(:disabled) {
+  color: var(--plumara-color-danger-solid-text);
+  background: var(--plumara-color-danger-solid);
+}
+.plumara-worklist__case-identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+/* Stacked facts share the popup's left alignment. */
+.plumara-worklist__case-column {
+  display: grid;
+  gap: var(--plumara-space-1);
+  align-content: center;
+  justify-items: start;
+  min-width: 0;
+  text-align: left;
+}
+
+.plumara-worklist__case-column--end {
+  justify-items: start;
+  text-align: left;
+}
+
+.plumara-worklist__case-priority {
+  justify-items: start;
+  text-align: left;
+}
+
+/* Stack the patient facts on smaller screens. */
+@media (max-width: 60rem) {
+  .plumara-worklist__case-header {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .plumara-worklist__case-column,
+  .plumara-worklist__case-column--end {
+    justify-items: start;
+    text-align: start;
+  }
+}
+
+.plumara-worklist__case-identity h3 {
+  min-width: 0;
+  /* A hyphenated surname is one unbreakable word to a browser; without this it
+   * sets its own minimum width and the fixed tracks above give way to it. */
+  overflow-wrap: anywhere;
+  margin-block: 0;
+  font-size: var(--plumara-font-size-lg);
+  font-weight: var(--plumara-font-weight-semibold);
+}
+
+.plumara-worklist__case-facts {
+  margin-block: 0;
+  font-size: var(--plumara-font-size-sm);
+}
+
+/* The detail sits inside the card, under the header's rule. */
+.plumara-worklist__detail {
+  display: grid;
+  gap: var(--plumara-space-3);
+  min-width: 0;
+  padding-block-start: var(--plumara-space-4);
+}
+
+/*
+ * Belt and braces with `a11y.css`'s global guard: this rule is in the same file
+ * as the `display: grid` it has to outrank, so the pairing is visible to
+ * whoever edits either one.
+ */
+.plumara-worklist__detail[hidden] {
+  display: none;
+}
+
+/* A case with no action left. Muted, because it is a fact and not a refusal. */
+.plumara-worklist__no-actions {
+  margin-block: 0;
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-dicom-details {
+  display: grid;
+  gap: var(--plumara-space-3);
+  min-width: 0;
+  margin-block: var(--plumara-space-3);
+}
+
+.plumara-dicom-details__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--plumara-space-3);
+}
+
+.plumara-dicom-details__facts dt {
+  font-weight: var(--plumara-font-weight-semibold);
+}
+
+.plumara-dicom-details__facts dd {
+  margin-inline-start: 0;
+  overflow-wrap: anywhere;
+}
+
+.plumara-dicom-details__table-scroll {
+  overflow-x: auto;
+}
+
+.plumara-dicom-details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.plumara-dicom-details th,
+.plumara-dicom-details td {
+  overflow-wrap: anywhere;
+}

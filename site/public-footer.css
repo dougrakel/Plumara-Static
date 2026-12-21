@@ -1,0 +1,86 @@
+.plumara-public-footer {
+  padding-block: var(--plumara-space-6) var(--plumara-space-5);
+  border-top: 1px solid var(--plumara-color-border);
+  background: var(--plumara-color-surface-sunken);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-public-footer__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--plumara-space-5);
+  margin-bottom: var(--plumara-space-6);
+}
+
+.plumara-public-footer__heading p { color: var(--plumara-color-text-muted); }
+
+.plumara-site .plumara-public-footer h2 {
+  margin-bottom: var(--plumara-space-5);
+  font-family: inherit;
+  font-size: var(--plumara-font-size-lg);
+  font-weight: var(--plumara-font-weight-semibold);
+  letter-spacing: normal;
+}
+
+.plumara-public-footer__groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--plumara-space-5);
+}
+
+.plumara-site .plumara-public-footer h3 {
+  margin-bottom: var(--plumara-space-2);
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-xs);
+  font-weight: var(--plumara-font-weight-semibold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.plumara-public-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plumara-public-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.plumara-public-footer li a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.plumara-site .plumara-public-footer__contact-note {
+  max-width: 18rem;
+  margin-top: var(--plumara-space-2);
+  color: var(--plumara-color-text-muted);
+  font-size: var(--plumara-font-size-xs);
+}
+
+.plumara-public-footer__company {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--plumara-space-5);
+  margin-top: var(--plumara-space-6);
+  padding-top: var(--plumara-space-5);
+  border-top: 1px solid var(--plumara-color-border);
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-public-footer__company > div { min-width: 0; }
+.plumara-public-footer__company p + p { margin-top: var(--plumara-space-1); }
+.plumara-public-footer__company-logo { flex: none; }
+.plumara-public-footer__company-logo img { display: block; width: 7rem; height: auto; }
+
+@media (max-width: 60rem) {
+  .plumara-public-footer__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 30rem) {
+  .plumara-public-footer__groups { grid-template-columns: minmax(0, 1fr); }
+}

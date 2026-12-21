@@ -1,0 +1,21 @@
+.plumara-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--plumara-space-2);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-lg);
+  font-weight: var(--plumara-font-weight-semibold);
+  line-height: var(--plumara-line-height-tight);
+  color: var(--plumara-color-text);
+  white-space: nowrap;
+}
+
+.plumara-brand__icon {
+  display: block;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 22%;
+  object-fit: contain;
+}

@@ -1,0 +1,10 @@
+/* The one addition to the original design: a note that this is a portfolio copy. */
+.portfolio-note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--plumara-color-surface-sunken, #f1efe9);
+  color: var(--plumara-color-text, #1f2328);
+  border-bottom: 1px solid var(--plumara-color-border, #d8d4ca);
+  font: 0.875rem/1.4 system-ui, sans-serif;
+  text-align: center;
+}

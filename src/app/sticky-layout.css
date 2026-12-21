@@ -1,0 +1,25 @@
+/* Moving the real thead preserves table semantics, column widths and sorting.
+   Native sticky is trapped by the horizontal scroll wrappers around tables. */
+thead[data-sticky-table-head] {
+  position: relative;
+  z-index: 1;
+  transform: translateY(var(--table-head-shift, 0px));
+  background: var(--plumara-color-surface-raised);
+  box-shadow: 0 1px 0 var(--plumara-color-border-strong);
+}
+
+thead[data-sticky-table-head] > tr > :is(th, td) {
+  background: var(--plumara-color-surface-raised);
+}
+
+.plumara-shell__main :where([id], a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-block-start: calc(var(--sticky-offset, 0px) + var(--table-head-height, 0px) + var(--plumara-space-3));
+}
+
+.plumara-shell__main dialog :where([id], a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-block-start: calc(var(--table-head-height, 0px) + var(--plumara-space-3));
+}
+
+@media print {
+  thead[data-sticky-table-head] { transform: none; }
+}

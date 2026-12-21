@@ -1,0 +1,59 @@
+/*
+ * The wrapper scrolls, not the page.
+ *
+ * A wide table inside a fixed layout otherwise pushes the whole document
+ * sideways, which breaks every sticky element on the page and leaves a
+ * horizontal scrollbar under content that did not need one. `tabindex` is not
+ * set here — 0.8b's shells do that where they know the table is wide, since a
+ * scroll container that never scrolls should not be a tab stop.
+ */
+.plumara-table__scroll {
+  overflow-x: auto;
+}
+
+.plumara-table {
+  width: 100%;
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-md);
+  color: var(--plumara-color-text);
+  /* Collapsed borders so a row rule is one line, not two touching ones. */
+  border-collapse: collapse;
+}
+
+.plumara-table__caption {
+  padding-bottom: var(--plumara-space-2);
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  color: var(--plumara-color-text-muted);
+  text-align: left;
+}
+
+.plumara-table__head {
+  border-bottom: 1px solid var(--plumara-color-border-strong);
+}
+
+.plumara-table__row {
+  border-bottom: 1px solid var(--plumara-color-border);
+}
+
+.plumara-table__header-cell {
+  padding: var(--plumara-space-2) var(--plumara-space-3);
+  font-weight: var(--plumara-font-weight-semibold);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* A row header is a heading in the body, so it reads as one. */
+.plumara-table__header-cell[scope="row"] {
+  font-weight: var(--plumara-font-weight-medium);
+}
+
+.plumara-table__cell {
+  padding: var(--plumara-space-2) var(--plumara-space-3);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.plumara-table :is(th, td)[data-column="patient"] {
+  text-align: left;
+}

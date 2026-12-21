@@ -1,0 +1,46 @@
+.plumara-trust { min-height: 100vh; }
+
+
+.plumara-trust__hero .plumara-page-heading {
+  font-family: var(--site-serif);
+  font-size: clamp(2.7rem, 5vw, 4.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+  margin-block: 1.5rem;
+}
+
+.plumara-trust__hero .plumara-hero__description { max-width: 66ch; }
+.plumara-trust__main { max-width: 58rem; padding-bottom: 2.5rem; }
+
+.plumara-trust__contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--plumara-color-border);
+}
+
+.plumara-trust__main section {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--plumara-color-border);
+}
+
+.plumara-trust__main h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 7rem;
+}
+
+.plumara-trust__main p { max-width: 70ch; line-height: 1.8; }
+.plumara-trust__main p + p { margin-top: 1rem; }
+.plumara-trust__main a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.plumara-trust__main h2:focus-visible {
+  outline: var(--plumara-focus-ring-width) solid var(--plumara-color-focus-ring);
+  outline-offset: var(--plumara-focus-ring-offset);
+}
+
+.plumara-trust__providers dt { font-weight: var(--plumara-font-weight-semibold); }
+.plumara-trust__providers dd { margin: 0.5rem 0 1.5rem; }
+.plumara-trust li + li { margin-top: 0.75rem; }

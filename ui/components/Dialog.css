@@ -1,0 +1,87 @@
+.plumara-dialog {
+  width: min(32rem, calc(100vw - var(--plumara-space-6)));
+  padding: 0;
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-surface-overlay);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-lg);
+  box-shadow: var(--plumara-shadow-lg);
+}
+
+/*
+ * The scrim. `::backdrop` sits in the top layer with the dialog, so it covers
+ * the page whatever the page's stacking context looks like — which is the
+ * thing a hand-rolled overlay div can never quite guarantee.
+ */
+.plumara-dialog::backdrop {
+  background-color: var(--plumara-color-backdrop);
+}
+
+.plumara-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--plumara-space-4);
+  padding: var(--plumara-space-5);
+  font-family: var(--plumara-font-sans);
+}
+
+.plumara-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plumara-space-4);
+}
+
+.plumara-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--plumara-radius-md);
+  color: var(--plumara-color-danger-text);
+  background: transparent;
+  font: inherit;
+  font-size: var(--plumara-font-size-xl);
+  cursor: pointer;
+}
+
+.plumara-dialog__close:hover:not(:disabled) {
+  color: var(--plumara-color-danger-solid);
+}
+
+.plumara-dialog__close:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+.plumara-dialog__title {
+  margin: 0;
+  font-size: var(--plumara-font-size-xl);
+  font-weight: var(--plumara-font-weight-semibold);
+  line-height: var(--plumara-line-height-tight);
+}
+
+.plumara-dialog__content {
+  font-size: var(--plumara-font-size-md);
+  line-height: var(--plumara-line-height-normal);
+}
+
+.plumara-dialog__footer {
+  display: flex;
+  gap: var(--plumara-space-2);
+  justify-content: flex-end;
+}
+
+/*
+ * `::backdrop` has no colour in forced-colors mode, so the dialog needs an
+ * edge of its own or it merges into the page behind it.
+ */
+@media (forced-colors: active) {
+  .plumara-dialog {
+    border-color: canvastext;
+  }
+}

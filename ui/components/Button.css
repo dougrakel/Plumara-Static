@@ -1,0 +1,97 @@
+.plumara-ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--plumara-space-2);
+  font-family: var(--plumara-font-sans);
+  font-weight: var(--plumara-font-weight-medium);
+  line-height: var(--plumara-line-height-tight);
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--plumara-radius-md);
+  transition:
+    background-color var(--plumara-duration-fast) var(--plumara-easing-standard),
+    border-color var(--plumara-duration-fast) var(--plumara-easing-standard);
+}
+
+/* WCAG 2.5.8 puts the floor for a pointer target at 24×24 CSS px. Both sizes
+ * clear it with room, because the people using this are clicking through a
+ * worklist all day. */
+.plumara-ui-button[data-size="md"] {
+  min-height: 2.5rem;
+  padding: 0 var(--plumara-space-4);
+  font-size: var(--plumara-font-size-md);
+}
+
+.plumara-ui-button[data-size="sm"] {
+  min-height: 2rem;
+  padding: 0 var(--plumara-space-3);
+  font-size: var(--plumara-font-size-sm);
+}
+
+.plumara-ui-button[data-variant="primary"] {
+  color: var(--plumara-color-accent-text);
+  background-color: var(--plumara-color-accent);
+}
+
+.plumara-ui-button[data-variant="primary"]:hover:not(:disabled) {
+  background-color: var(--plumara-color-accent-hover);
+}
+
+.plumara-ui-button[data-variant="primary"]:active:not(:disabled) {
+  background-color: var(--plumara-color-accent-active);
+}
+
+.plumara-ui-button[data-variant="secondary"] {
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-surface);
+  border-color: var(--plumara-color-border-strong);
+}
+
+.plumara-ui-button[data-variant="secondary"]:hover:not(:disabled) {
+  background-color: var(--plumara-color-surface-sunken);
+}
+
+.plumara-ui-button[data-variant="danger"] {
+  color: var(--plumara-color-danger-solid-text);
+  background-color: var(--plumara-color-danger-solid);
+}
+
+.plumara-ui-button[data-variant="danger"]:hover:not(:disabled) {
+  background-color: var(--plumara-color-danger-solid-hover);
+}
+
+.plumara-ui-button[data-variant="ghost"] {
+  color: var(--plumara-color-text);
+  background-color: transparent;
+}
+
+.plumara-ui-button[data-variant="ghost"]:hover:not(:disabled) {
+  background-color: var(--plumara-color-surface-sunken);
+}
+
+/* Dimmed, and not pretending otherwise: `cursor: not-allowed` says the click
+ * was received and refused, rather than leaving the user clicking a button
+ * that appears to do nothing. */
+.plumara-ui-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/*
+ * Windows High Contrast Mode replaces the palette wholesale, so the variants
+ * above collapse into one another and a ghost button becomes invisible. Giving
+ * every button a `ButtonBorder` edge is what keeps it a button there.
+ */
+@media (forced-colors: active) {
+  .plumara-ui-button {
+    border-color: buttonborder;
+  }
+
+  .plumara-ui-button:disabled {
+    color: graytext;
+    border-color: graytext;
+    opacity: 1;
+  }
+}

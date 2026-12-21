@@ -1,0 +1,22 @@
+.plumara-not-found { min-height: 100vh; display: flex; flex-direction: column; }
+.plumara-not-found main { flex: 1; display: grid; align-items: center; }
+.plumara-not-found__content { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 4rem; padding-block: 6rem; }
+.plumara-not-found__copy .plumara-page-heading { margin: 1.5rem 0; font-family: var(--site-serif); font-size: clamp(2.8rem, 5vw, 4.7rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.05em; }
+.plumara-not-found__copy .plumara-hero__description { max-width: 31rem; }
+.plumara-not-found__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin-top: 2rem; color: var(--plumara-color-text-muted); }
+.plumara-not-found__links a { font-size: 0.8rem; padding-block: 0.4rem; }
+.plumara-not-found__links a:hover { text-decoration: underline; text-underline-offset: 0.3rem; }
+.plumara-not-found__art { position: relative; display: grid; place-content: center; justify-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--plumara-color-surface-raised); }
+.plumara-not-found__art::before, .plumara-not-found__art::after { content: ""; position: absolute; inset: 6%; border: 1px solid var(--plumara-color-border); border-radius: 50%; transform: rotate(-25deg) scaleX(0.8); }
+.plumara-not-found__art::after { inset: 15%; transform: rotate(25deg) scaleX(0.7); }
+.plumara-not-found__number { z-index: 1; color: var(--plumara-color-accent); font-family: var(--site-serif); font-size: clamp(7rem, 14vw, 13rem); line-height: 1; letter-spacing: -0.08em; }
+.plumara-not-found__art .plumara-eyebrow { z-index: 1; margin-top: 1rem; letter-spacing: 0.2em; }
+@media (max-width: 48rem) {
+  .plumara-not-found__content { grid-template-columns: 1fr; gap: 3rem; padding-block: 3rem; }
+  .plumara-not-found__art { width: min(100%, 20rem); justify-self: center; }
+  .plumara-not-found__number { font-size: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plumara-not-found .plumara-button { transition: none; }
+  .plumara-not-found .plumara-button:hover { transform: none; }
+}

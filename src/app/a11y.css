@@ -1,0 +1,90 @@
+/*
+ * Shell-level accessibility styling. Colours come from @plumara/ui's tokens —
+ * there are no literals here, and the colour gate enforces that.
+ */
+
+/* Same technique as @plumara/ui's: available to a screen reader, invisible on
+ * screen. Not display:none, which would remove it from the accessibility tree
+ * and make the live region announce nothing at all. */
+.plumara-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Off-screen until focused, then pinned to the top-left.
+ *
+ * Deliberately not `display: none` until focus: a hidden element cannot
+ * receive focus, so the link would never appear and the first Tab would go
+ * straight into the navigation — which is the problem it exists to solve.
+ */
+.plumara-skip-link {
+  position: fixed;
+  top: var(--plumara-space-2);
+  left: var(--plumara-space-2);
+  z-index: var(--plumara-z-toast);
+  padding: var(--plumara-space-2) var(--plumara-space-3);
+  font-family: var(--plumara-font-sans);
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  color: var(--plumara-color-accent-text);
+  background-color: var(--plumara-color-accent);
+  border-radius: var(--plumara-radius-md);
+  /* Moved out of sight rather than hidden, so it stays focusable. */
+  transform: translateY(-200%);
+  transition: transform var(--plumara-duration-fast) var(--plumara-easing-standard);
+}
+
+.plumara-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: var(--plumara-focus-ring-width) solid var(--plumara-color-focus-ring);
+  outline-offset: var(--plumara-focus-ring-offset);
+}
+
+/*
+ * The heading each view is named by and focused on.
+ *
+ * No focus ring: focus lands here programmatically after a navigation the user
+ * asked for, so a ring would appear on every route change without the user
+ * having tabbed anywhere — which reads as a bug rather than as guidance. The
+ * announcement is what tells them they arrived.
+ */
+.plumara-page-heading {
+  margin: 0 0 var(--plumara-space-4);
+  font-size: var(--plumara-font-size-2xl);
+  font-weight: var(--plumara-font-weight-semibold);
+  line-height: var(--plumara-line-height-tight);
+  color: var(--plumara-color-text);
+}
+
+.plumara-page-heading:focus {
+  outline: none;
+}
+
+/*
+ * `hidden` must actually hide.
+ *
+ * The attribute's `display: none` comes from the user-agent stylesheet, so ANY
+ * author rule setting `display` on the same element beats it — and every
+ * disclosure in this app is a container that lays its contents out, so every
+ * one of them sets `display: grid`. The result is an element carrying `hidden`,
+ * absent from the accessibility tree, and fully painted on screen: a toggle
+ * that appears to do nothing, and worse, PHI on a card somebody believes is
+ * closed.
+ *
+ * It is not catchable in the unit suite. jsdom applies no stylesheets, and
+ * Testing Library reads the `hidden` attribute directly — so `queryByRole`
+ * correctly reports the content as hidden while a browser shows it. This
+ * declaration is what makes the whole class unrepresentable; `!important` is
+ * deliberate, because the point is to outrank the layout rule every time.
+ */
+[hidden] {
+  display: none !important;
+}

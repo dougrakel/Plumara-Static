@@ -1,0 +1,72 @@
+.plumara-ui-panel {
+  display: grid;
+  min-width: 0;
+  gap: var(--plumara-space-3);
+  padding: var(--plumara-space-4);
+  font-family: var(--plumara-font-sans);
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-surface);
+  border: 1px solid var(--plumara-color-border);
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-ui-panel[data-surface="raised"] {
+  background-color: var(--plumara-color-surface-raised);
+}
+
+/*
+ * The well a group of panels sits in. Tighter padding than a content panel:
+ * the gap between the nested panels is doing most of the separating, and
+ * `space-4` on both would read as a double margin.
+ */
+.plumara-ui-panel[data-surface="sunken"] {
+  gap: var(--plumara-space-3);
+  padding: var(--plumara-space-3);
+  background-color: var(--plumara-color-surface-sunken);
+}
+
+/* The panel sets the rhythm between its rows, so headings and paragraphs drop
+ * their own block margins rather than adding to the grid gap. */
+.plumara-ui-panel > :is(h2, h3, h4, p) {
+  margin-block: 0;
+}
+
+.plumara-ui-panel__header {
+  display: flex;
+  gap: var(--plumara-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.plumara-ui-panel__heading {
+  display: grid;
+  gap: var(--plumara-space-1);
+  min-width: 0;
+}
+
+.plumara-ui-panel__header :is(h2, h3, h4),
+.plumara-ui-panel__header p {
+  margin-block: 0;
+}
+
+/* Never the part that gives way when the title is long. */
+.plumara-ui-panel__aside {
+  flex-shrink: 0;
+}
+
+.plumara-ui-panel__footer {
+  display: grid;
+  gap: var(--plumara-space-2);
+  padding-block-start: var(--plumara-space-3);
+  border-block-start: 1px solid var(--plumara-color-border);
+}
+
+.plumara-ui-panel__footer > :is(h2, h3, h4, p) {
+  margin-block: 0;
+}
+
+@media (forced-colors: active) {
+  .plumara-ui-panel {
+    border-color: canvastext;
+  }
+}

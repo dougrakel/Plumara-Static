@@ -1,0 +1,33 @@
+.plumara-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--plumara-space-1);
+  font-family: var(--plumara-font-sans);
+}
+
+.plumara-field__label {
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  color: var(--plumara-color-text);
+  /* The label is a click target for the control it names, so it should not be
+   * wider than its own text. */
+  align-self: flex-start;
+}
+
+.plumara-field__required {
+  margin-left: var(--plumara-space-1);
+  color: var(--plumara-color-danger-text);
+}
+
+.plumara-field__hint {
+  margin: 0;
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-field__error {
+  margin: 0;
+  font-size: var(--plumara-font-size-sm);
+  font-weight: var(--plumara-font-weight-medium);
+  color: var(--plumara-color-danger-text);
+}

@@ -1,0 +1,347 @@
+@import "../app/workspace.css";
+
+.plumara-shell__workspace-switch { margin-inline-end: var(--plumara-space-3); text-decoration: none; }
+.plumara-shell.plumara-session-screen { display: block; }
+
+.plumara-shell {
+  --shell-header-height: 0px;
+  --shell-stacked: 0;
+  --sticky-offset: 0px;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "body"
+    "footer";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  font-family: var(--plumara-font-sans);
+  color: var(--plumara-color-text);
+  background-color: var(--plumara-color-surface);
+}
+
+.plumara-shell__body {
+  grid-area: body;
+  display: grid;
+  grid-template-areas: "nav main";
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  min-width: 0;
+}
+
+/* One column on a narrow viewport: a 12rem sidebar beside content on a phone
+ * leaves neither usable. */
+@media (max-width: 48rem) {
+  .plumara-shell {
+    --shell-stacked: 1;
+  }
+
+  .plumara-shell__body {
+    grid-template-areas:
+      "nav"
+      "main";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.plumara-shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--plumara-space-3) var(--plumara-space-4);
+  align-items: center;
+  grid-area: header;
+  padding: var(--plumara-space-3) var(--plumara-space-4);
+  background-color: var(--plumara-color-surface-raised);
+  border-bottom: 1px solid var(--plumara-color-border);
+}
+
+.plumara-shell__identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--plumara-space-3);
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plumara-shell__identity .plumara-portal__mark {
+  max-width: 10rem;
+  margin: 0;
+}
+
+.plumara-shell__identity .plumara-brand {
+  font-size: var(--plumara-font-size-md);
+}
+
+.plumara-shell__identity .plumara-brand__icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.plumara-shell__privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.plumara-shell__workspace {
+  font-size: var(--plumara-font-size-2xl);
+  font-weight: var(--plumara-font-weight-bold);
+  line-height: var(--plumara-line-height-tight);
+  color: var(--plumara-color-text);
+}
+
+.plumara-shell__practice {
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text-muted);
+}
+
+.plumara-shell__tools {
+  display: flex;
+  gap: var(--plumara-space-2);
+  align-items: center;
+  justify-self: end;
+}
+
+@media (max-width: 64rem) {
+  .plumara-shell__identity {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .plumara-shell__privacy {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 30rem) {
+  .plumara-shell__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plumara-shell__privacy {
+    grid-column: 1;
+  }
+
+  .plumara-shell__tools {
+    justify-self: center;
+  }
+}
+
+.plumara-shell__sidebar {
+  grid-area: nav;
+  min-width: 0;
+  background-color: var(--plumara-color-surface-sunken);
+  border-right: 1px solid var(--plumara-color-border);
+}
+
+/* The sidebar's grid row ends above the footer, containing its sticky nav. */
+.plumara-shell__nav {
+  position: sticky;
+  top: var(--shell-header-height);
+  z-index: 2;
+  align-self: start;
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--shell-header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--plumara-space-3);
+  background-color: var(--plumara-color-surface-sunken);
+}
+
+@media (max-width: 48rem) {
+  .plumara-shell__sidebar {
+    display: contents;
+  }
+
+  .plumara-shell__nav {
+    grid-area: nav;
+    max-height: min(35dvh, calc(100dvh - var(--shell-header-height) - 8rem));
+    border-bottom: 1px solid var(--plumara-color-border);
+  }
+}
+
+/*
+ * The sidebar's groups.
+ *
+ * A rule above each group rather than below, and none above the first: the line
+ * separates, so it belongs between things and not under the last one.
+ */
+.plumara-shell__nav-group + .plumara-shell__nav-group {
+  padding-block-start: var(--plumara-space-3);
+  margin-block-start: var(--plumara-space-3);
+  border-block-start: 1px solid var(--plumara-color-border);
+}
+
+/*
+ * The group's name. Quiet on purpose — it is a signpost between the links, not
+ * a competitor to them, so it takes the muted colour and sits a size below.
+ * Letter-spacing because small uppercase text sets tightly and reads as a
+ * block; this is the one place in the product that uses it.
+ */
+.plumara-shell__nav-group-label {
+  display: block;
+  padding-inline: var(--plumara-space-3);
+  padding-block-end: var(--plumara-space-1);
+  font-size: var(--plumara-font-size-xs);
+  font-weight: var(--plumara-font-weight-bold);
+  color: var(--plumara-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.plumara-shell__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--plumara-space-1);
+  padding: 0;
+  margin: 0;
+  margin-inline-start: var(--plumara-space-4);
+  list-style: none;
+}
+
+@media (max-width: 48rem) {
+  .plumara-shell__nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-inline-start: 0;
+  }
+
+  /* The strip is already short here; a rule per group would be most of it. */
+  .plumara-shell__nav-group + .plumara-shell__nav-group {
+    padding-block-start: var(--plumara-space-2);
+    margin-block-start: var(--plumara-space-2);
+  }
+
+  .plumara-shell__nav-group-label {
+    padding-inline: 0;
+  }
+}
+
+.plumara-shell__nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--plumara-space-2);
+  padding: var(--plumara-space-2) var(--plumara-space-3);
+  font-size: var(--plumara-font-size-sm);
+  color: var(--plumara-color-text);
+  text-decoration: none;
+  border-radius: var(--plumara-radius-md);
+}
+
+.plumara-shell__nav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: var(--plumara-space-1);
+  border: 1px solid var(--plumara-color-border-strong);
+  border-radius: var(--plumara-radius-full);
+  line-height: 1;
+  font-size: var(--plumara-font-size-xs);
+  font-weight: var(--plumara-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--plumara-color-text-muted);
+  background: var(--plumara-color-surface-raised);
+}
+
+.plumara-shell__nav-count--waiting {
+  color: var(--plumara-color-danger-text);
+  background: var(--plumara-color-danger-surface);
+  border-color: var(--plumara-color-danger-border);
+}
+
+.plumara-shell__nav-link:hover {
+  background-color: var(--plumara-color-surface-raised);
+}
+
+.plumara-shell__nav-link:focus-visible {
+  outline: var(--plumara-focus-ring-width) solid var(--plumara-color-focus-ring);
+  outline-offset: var(--plumara-focus-ring-offset);
+}
+
+/*
+ * The current section. Keyed on `aria-current`, so the visual state and the
+ * announced state are the same fact — a stylesheet that used its own class
+ * could highlight one link while the screen reader named another.
+ *
+ * Weight and a rule rather than colour alone: WCAG 1.4.1 again.
+ */
+.plumara-shell__nav-link[aria-current="page"] {
+  font-weight: var(--plumara-font-weight-semibold);
+  color: var(--plumara-color-accent-subtle-text);
+  background-color: var(--plumara-color-accent-subtle);
+  box-shadow: inset 3px 0 0 0 var(--plumara-color-accent);
+}
+
+.plumara-shell__main {
+  min-width: 0;
+  scroll-margin-block-start: var(--sticky-offset);
+  grid-area: main;
+  padding: var(--plumara-space-5);
+}
+
+@media print {
+  .plumara-shell__header, .plumara-shell__nav {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* `<main>` carries tabIndex={-1} as the skip link's target. It must not show a
+ * focus ring when jumped to — the user asked to go there, and a ring around
+ * the entire content region reads as an error. */
+.plumara-shell__main:focus {
+  outline: none;
+}
+
+.plumara-shell__empty {
+  max-width: 44rem;
+  font-size: var(--plumara-font-size-md);
+  line-height: var(--plumara-line-height-normal);
+  color: var(--plumara-color-text-muted);
+}
+
+/*
+ * Shown when Sign out failed and the session is therefore still live. Styled
+ * as a refusal rather than a note: the user is about to walk away from a
+ * workstation they believe is signed out.
+ */
+/* Drawn by `Notice`; what is left places it. */
+/* Drawn by `Notice`; what is left places it. */
+.plumara-shell__signout-failed {
+  margin-bottom: var(--plumara-space-4);
+}
+
+/*
+ * The support shell's banner (1.5e).
+ *
+ * A break-glass session must never look ordinary (`TenantContextOut` says so),
+ * so this sits above every screen the shell can reach rather than appearing once
+ * on entry — a state somebody is told about once is a state they stop noticing.
+ * A warning surface rather than a danger one: nothing has gone wrong, and the
+ * access is legitimate; what it is not is membership.
+ *
+ * The tint, border and measure now come from `Notice`. What is left here is the
+ * one thing that is about this banner's place in the shell rather than its
+ * appearance: the space between it and the screen below.
+ */
+.plumara-shell__break-glass {
+  margin-block-end: var(--plumara-space-5);
+}
+
+/* Likewise: `Notice` draws it, this places it. */
+.plumara-shell__agreements {
+  margin-block-end: var(--plumara-space-4);
+}
