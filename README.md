@@ -1,26 +1,27 @@
 # Plumara-Static
 
-A static, portfolio copy of the [Plumara](https://www.plumara.dental/) website: the public
-marketing pages plus the interactive product demo, which runs entirely in the browser on
-fictional cases. There is no backend, no contact form, no sign-in and no real patient data.
+A static copy of the [Plumara](https://www.plumara.dental/) website and its interactive product demo, kept for Doug Rakel's portfolio.
 
-Plumara is an oral & maxillofacial teleradiology case-management product by Pluma Solutions LLC.
-This repository keeps only the presentation code the public site and demo need.
+Plumara is a case-management platform for oral and maxillofacial teleradiology, built by Pluma Solutions LLC. This copy has no backend, no sign-in, and no contact form. The demo runs in the browser on fictional cases.
 
-## What's here
+**Live site:** https://dougrakel.github.io/Plumara-Static/
+**Demo:** https://dougrakel.github.io/Plumara-Static/demo/
 
-| Path | What it is |
+## Folder Structure
+
+| Path | Contents |
 |---|---|
-| `site/` | Page templates and page components for the marketing site |
-| `demo/` | The fictional-data product demo (hash-routed single-page app, served at `/demo/`) |
-| `src/` | Shared React components and styles from the Plumara web client |
-| `ui/` | The Plumara design system (tokens and base components) |
-| `public/` | Logos and screenshots copied into the build as-is |
-| `scripts/build.mjs` | Builds the site, prerenders every page to HTML, then builds the demo |
+| `site/` | Marketing site pages and page components |
+| `demo/` | Product demo with fictional data, served at `/demo/` |
+| `src/` | Shared React components and styles from the Plumara web app |
+| `ui/` | Plumara design system: tokens and base components |
+| `public/` | Logos and screenshots, copied into the build as is |
+| `scripts/build.mjs` | Builds the site, prerenders each page to HTML, then builds the demo |
+| `.github/workflows/deploy.yml` | Builds and publishes to GitHub Pages |
 
-## Run it locally
+## Run Locally
 
-Needs Node 22 or later.
+Requires Node 22 or later.
 
 ```bash
 npm ci
@@ -30,30 +31,24 @@ npm run preview    # serves dist/ at http://localhost:4173/
 
 `npm run typecheck` runs the TypeScript checks.
 
-The site is built for the path it is served from. Locally that is `/`. To preview exactly what
-GitHub Pages serves, build with `SITE_BASE=/Plumara-Static/ npm run build`.
+To build for the GitHub Pages path, set `SITE_BASE`:
+
+```bash
+SITE_BASE=/Plumara-Static/ npm run build
+```
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`
-(or by running the workflow by hand from the Actions tab). It reads the Pages base path from
-GitHub, so it works unchanged at `https://<user>.github.io/Plumara-Static/` or on a custom domain.
+Each push to `main` builds the site and publishes it to GitHub Pages. The workflow can also be run by hand from the Actions tab. The Pages source is **GitHub Actions**.
 
-### Going public
+## Differences From the Original Site
 
-1. **Settings → General → Danger Zone → Change visibility → Public.**
-2. **Settings → Pages**: confirm *Source* is **GitHub Actions**.
-3. Optional: add a custom domain under **Settings → Pages**, then re-run the workflow
-   (Actions → Deploy to GitHub Pages → Run workflow) so links are rebuilt for the root path.
+- Each page shows a "Portfolio showcase" note at the top.
+- Contact sections, email addresses, and sales buttons are removed.
+- The demo is served from this site at `/demo/`.
+- Canonical links, `og:url`, `og:image`, structured data, the sitemap, and `llms.txt` are removed.
+- Only the 404 error page is kept.
 
-Note: on GitHub Pro, a Pages site published from a private repository is publicly reachable
-by anyone with the URL. Only the source code stays private.
+## License
 
-## Changes from the original site
-
-- A "Portfolio showcase" note is shown at the top of every page.
-- The contact section, sales and info email addresses and the "Let's talk" buttons are removed.
-- The demo is served from this site at `/demo/` instead of a separate domain.
-- Canonical links, `og:url`/`og:image`, structured data, the sitemap and `llms.txt` that pointed
-  search engines at plumara.dental are removed.
-- Only the 404 error page is kept, since GitHub Pages doesn't use the others.
+© 2026 Pluma Solutions LLC. All rights reserved. This code is shared for portfolio viewing only.
